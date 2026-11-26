@@ -9,7 +9,7 @@ sidebar_label: Object
 ![Object](/img/components/object-component.png) 
 **Object** (Object) · IfcHopper > Object
 
-Creates an IFC element (any instantiable IfcElement subclass, e.g. IfcWall). Connect it to a storey or facility part. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and configured inputs stay visible.
+Creates an IFC element (any instantiable IfcElement subclass, e.g. IfcWall). Connect it to a storey or facility part. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
 
 ## Inputs
 

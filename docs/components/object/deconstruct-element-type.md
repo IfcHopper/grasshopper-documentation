@@ -9,7 +9,7 @@ sidebar_label: Deconstruct Element Type
 ![Deconstruct Element Type](/img/components/deconstruct-element-type.png) 
 **Deconstruct Element Type** (DeType) · IfcHopper > Object
 
-Deconstructs an IFC element type. Its geometry is in type coordinates, like a block definition; occurrences place it. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and configured inputs stay visible.
+Deconstructs an IFC element type. Its geometry is in type coordinates, like a block definition; occurrences place it. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
 
 ## Inputs
 

@@ -6,9 +6,13 @@ sidebar_label: How it works
 
 The rules IfcHopper follows, for when you want to know why a model came out the way it did. The full technical description is in the [code repository](https://github.com/IfcHopper/grasshopper-code/blob/main/docs/DEVELOPMENT.md#data-flow).
 
-## Compact component inputs
+## Compact component parameters
 
-New creation and Modify components start compact. Use the bottom arrow to show advanced inputs and the top arrow to collapse them. Connected inputs and inputs with configured values remain visible. The layout is saved with the definition; existing definitions without this option open expanded. Samples show advanced inputs for discoverability.
+New creation, Modify and Deconstruct components with secondary metadata start compact. The bottom arrow shows all advanced parameters; the top arrow collapses unused inputs and outputs, including rows revealed individually with a plus button. Plus reveals the next hidden row at that gap, and minus hides an unused row.
+
+Connected parameters and inputs with persistent values remain visible. Hiding an unused input or output clears its flatten/graft, reverse and simplify settings. Connected parameters keep their settings; undo restores hidden rows and cleared controls. Setting a tree control alone does not keep an unused input visible.
+
+The saved definition retains the layout choices. Older definitions without these options open expanded. Samples show advanced parameters for discoverability. Buttons and capsule borders remain visible over high-zoom detail panels, including Sunglasses rich capsules.
 
 ## The model
 

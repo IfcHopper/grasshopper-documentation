@@ -9,7 +9,7 @@ sidebar_label: Deconstruct Object
 ![Deconstruct Object](/img/components/deconstruct-object.png) 
 **Deconstruct Object** (DeObject) · IfcHopper > Object
 
-Deconstructs an IFC element. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and configured inputs stay visible.
+Deconstructs an IFC element. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
 
 ## Inputs
 

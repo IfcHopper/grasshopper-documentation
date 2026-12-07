@@ -16,10 +16,10 @@ Edits an IFC material or material set. Unconnected inputs keep their value. Writ
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Material** (Mat) \* | IFC Material | item | IfcHopper material or material set to edit. |
-| **Name** (N) | Text | item | New name. Unconnected: unchanged. |
-| **Description** (D) | Text | item | New description (IFC4 and later). Unconnected: unchanged. |
-| **Category** (Cat) | Text | item | New category of a single material (IFC4 and later). Unconnected: unchanged. |
-| **Colour** (Col) | Colour | item | New surface colour of a single material; alpha sets the transparency. Unconnected: unchanged. |
+| **Name** (N) | Text | item | New name. Unconnected: unchanged. Connected but empty: clears the name of a set; single materials require a name. |
+| **Description** (D) | Text | item | New description (IFC4 and later). Unconnected: unchanged. Connected but empty or blank: removes the description. |
+| **Category** (Cat) | Text | item | New category of a single material (IFC4 and later). Unconnected: unchanged. Connected but empty or blank: removes the category. |
+| **Colour** (Col) | Colour | item | New surface colour of a single material; alpha sets the transparency. Unconnected or connected but empty: unchanged. |
 | **Property Sets** (PS) | IFC Property Set | list | Property sets put in place of the material's sets with the same name, or added; a set without properties deletes the set with its name. Unconnected: unchanged. |
 
 \* Required.

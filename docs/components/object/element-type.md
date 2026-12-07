@@ -24,7 +24,7 @@ Creates an IFC element type (e.g. IfcWallType), shared by the objects placing it
 | **Material** (Mat) | IFC Material | item | Material of the type (IfcRelAssociatesMaterial), shown by its objects without one of their own. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets (Pset and Qto components). Sets with the same name: the last one is kept. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
-| **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the data branch/item, so writing again keeps the same ids. With a block, empty means the GlobalId of the block, so objects made from its instances share this type. |
+| **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. With a block, empty means the GlobalId of the block, so objects made from its instances share this type. |
 | **Tag** (Tag) | Text | item | Identifier, e.g. a mark or the id of the authoring tool (Tag). |
 | **Attribute Names** (AN) | Text | list | Attributes of the class beyond those of the other inputs, e.g. OverallHeight and OperationType of IfcDoor; an error lists those of the class. |
 | **Attribute Values** (AV) | Generic Data | list | One value per attribute name: text, numbers (lengths, areas and volumes in document units), booleans or enumeration values. |

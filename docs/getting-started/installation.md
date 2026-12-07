@@ -7,20 +7,21 @@ sidebar_label: Installation
 ## Requirements
 
 - Grasshopper 1 in Rhino 8.20+ using .NET 8 or .NET 10 (depending on the host runtime), or Rhino 9 using .NET 10, on Windows or Mac.
+- On Windows, Rhino 8 in .NET Framework mode (set with `SetDotNetRuntime`), which some Tekla Live Link setups require, is also supported.
 
 IfcHopper needs nothing else: no Python and no IfcOpenShell.
 
-Beta.4 includes separate `net8.0` and `net10.0` payloads. The extracted package passed headless checks on Windows x64 with Rhino 8.37 / .NET 8 and Rhino 9.0 / .NET 10. See the [release notes](https://github.com/IfcHopper/grasshopper-code/blob/main/docs/RELEASE_NOTES.md) for coverage and testing limits.
+Beta.5 includes separate `net8.0`, `net10.0` and `net48` builds; Rhino loads the one for its runtime. See the [release notes](https://github.com/IfcHopper/grasshopper-code/blob/main/docs/RELEASE_NOTES.md) for what was tested and the testing limits.
 
 ## Install with Rhino Package Manager
 
-Run `_PackageManager` in Rhino 8 or Rhino 9, enable **Include prereleases**, and search for **ifchopper**. Install **1.0.0-beta.3**, then restart Rhino and open Grasshopper 1. Beta.3 is published for both Rhino versions with the same multi-target payload.
+Run `_PackageManager` in Rhino 8 or Rhino 9, enable **Include prereleases**, and search for **ifchopper**. Install the latest beta, then restart Rhino and open Grasshopper 1. The same package serves both Rhino versions.
 
 ## Manual ZIP installation
 
-1. Download the ZIP or matching Yak from the [beta.4 GitHub prerelease](https://github.com/IfcHopper/grasshopper-code/releases/tag/v1.0.0-beta.4). To install the Yak, drag it into Rhino and restart. For the ZIP, continue below. Beta versions are marked as pre-release.
+1. Download the ZIP or matching Yak from the [beta.5 GitHub prerelease](https://github.com/IfcHopper/grasshopper-code/releases/tag/v1.0.0-beta.5). To install the Yak, drag it into Rhino and restart. For the ZIP, continue below. Beta versions are marked as pre-release.
 2. On Windows, unblock the zip before unzipping it: right-click it, choose **Properties** and tick **Unblock**. Otherwise Windows may stop Grasshopper from loading the plugin.
-3. Open Grasshopper and choose **File > Special Folders > Components Folder**. Unzip the zip into that folder. Keep the `IfcHopper/net8.0` and `IfcHopper/net10.0` folders and their dependencies together; Rhino selects the matching framework.
+3. Open Grasshopper and choose **File > Special Folders > Components Folder**. Unzip the zip into that folder. Keep the `IfcHopper/net8.0`, `IfcHopper/net10.0` and `IfcHopper/net48` folders and their dependencies together; Rhino selects the matching framework.
 4. Restart Rhino and open Grasshopper. The components are in the **IfcHopper** tab.
 
 ## Update or uninstall

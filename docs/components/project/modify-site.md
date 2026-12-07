@@ -16,15 +16,15 @@ Edits an IFC site. Unconnected inputs keep their value; the GlobalId is kept. Us
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Site** (Si) \* | IFC Site | item | IfcHopper site to edit. |
-| **Name** (N) | Text | item | New name. Unconnected: unchanged. |
-| **Description** (D) | Text | item | New description. Unconnected: unchanged. |
-| **Sites** (Si) | IFC Site | list | Nested sites. Connected: replaces the list; objects left out are deleted on write. Unconnected: unchanged. |
-| **Facilities** (F) | IFC Facility | list | Facilities. Connected: replaces the list; objects left out are deleted on write. Unconnected: unchanged. |
-| **Spaces** (Sp) | IFC Space | list | Spaces directly on the site. Connected: replaces the list; objects left out are deleted on write. Unconnected: unchanged. |
-| **Elements** (E) | IFC Element | list | Objects contained directly in the site. Connected: replaces the list; objects left out are deleted on write. Unconnected: unchanged. |
+| **Name** (N) | Text | item | New name. Unconnected: unchanged. Connected but empty: error. |
+| **Description** (D) | Text | item | New description. Unconnected: unchanged. Connected but empty or blank: removes the description. |
+| **Sites** (Si) | IFC Site | list | Nested sites. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
+| **Facilities** (F) | IFC Facility | list | Facilities. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
+| **Spaces** (Sp) | IFC Space | list | Spaces directly on the site. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
+| **Elements** (E) | IFC Element | list | Objects contained directly in the site. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets put in place of the sets with the same name, or added; a set without properties deletes the set with its name. Unconnected: unchanged. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references put in place of the references in the same system, or added; a reference without a code removes the references of its system. Unconnected: unchanged. |
-| **Placement** (Pl) | IFC Placement | item | New world placement plane. Unconnected: unchanged. |
+| **Placement** (Pl) | IFC Placement | item | New world placement plane. Unconnected or connected but empty: unchanged. |
 
 \* Required.
 

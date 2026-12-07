@@ -28,7 +28,7 @@ Creates an IFC element (any instantiable IfcElement subclass, e.g. IfcWall). Con
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
 | **Element Type** (ET) | IFC Element Type | item | Type of the object (IfcRelDefinesByType). Without geometry the object is an instance of the type at its placement (IfcMappedItem); with geometry it keeps its own. A single block instance as geometry makes the object an instance of the block's type instead. Sets the class when Class is not given. |
 | **Placement** (Pl) | IFC Placement | item | World placement plane. Empty: the placement of the parent. For a block instance, empty means the block's insertion plane. |
-| **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the data branch/item, so writing again keeps the same ids. |
+| **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. |
 | **Tag** (Tag) | Text | item | Identifier, e.g. a mark or the id of the authoring tool (Tag). |
 | **Attribute Names** (AN) | Text | list | Attributes of the class beyond those of the other inputs, e.g. OverallHeight and OperationType of IfcDoor; an error lists those of the class. |
 | **Attribute Values** (AV) | Generic Data | list | One value per attribute name: text, numbers (lengths, areas and volumes in document units), booleans or enumeration values. |

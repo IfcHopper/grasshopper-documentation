@@ -5,7 +5,8 @@ The website is live at
 https://ifchopper.github.io/grasshopper-documentation/
 
 - `docs/` contains Unreleased development documentation at `/next`, hidden from the version dropdown and marked `noindex`.
-- `versioned_docs/version-1.0.0-beta.4/` is the frozen beta.4 documentation served at the site root.
+- `versioned_docs/version-1.0.0-beta.5/` is the frozen beta.5 documentation served at the site root.
+- `versioned_docs/version-1.0.0-beta.4/` is the frozen beta.4 documentation.
 - `versioned_docs/version-1.0.0-beta.3/` is the frozen beta.3 documentation. The snapshot comes from published `main` commit `35769f95359273671d50a6e366ffdaaf4be32b99`, before local development documentation changes. `versioned_docs/version-0.1/` is IfcHopperShell 0.1.
 - `docs/components/` is generated from the plugin (`tools/SampleBuilder --docs` in the [code repository](https://github.com/IfcHopper/grasshopper-code)); do not edit it by hand.
 - Build locally with `npm ci` and `npm run build`; pushing to `main` deploys the site.

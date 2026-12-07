@@ -29,7 +29,7 @@ Finds objects in a model or below an object by IFC class, name, GlobalId and pro
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Objects** (O) | Generic Data | list | Found objects, in tree order: spatial objects, elements, element parts and openings. |
-| **Elements** (E) | IFC Element | list | The found objects that are elements (also parts and openings), previewed in their colours. |
+| **Elements** (E) | IFC Element | list | The found objects that are elements (also parts and openings). |
 | **Parents** (Pa) | Generic Data | list | Parent of each found object: its spatial object, the element it is a part of, or the element an opening voids. |
 | **Paths** (Pt) | Text | list | Names of the objects above each found object, e.g. Project / Site / House / Ground floor. |
 | **Classes** (C) | Text | list | IFC class of each found object. |

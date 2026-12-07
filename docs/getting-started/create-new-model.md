@@ -6,7 +6,7 @@ sidebar_label: Create a new model
 
 This guide builds a small IFC model one step at a time: a project, a site, a building with two storeys, and one object with a colour, a property set and a quantity set. After each step you write the file and look at what was added.
 
-Download the finished [definition](pathname:///files/getting-started-create.gh) and the [IFC file](pathname:///files/getting-started.ifc) it writes. If IFC is new to you, the [IFC 4.3 documentation](https://ifc43-docs.standards.buildingsmart.org/) by buildingSMART explains the concepts used here.
+Download the finished [definition](pathname:///files/getting-started-create.gh) and the [IFC file](pathname:///files/getting-started.ifc) it writes. If IFC is new to you, buildingSMART's [IFC 4.3 development documentation](https://standards.buildingsmart.org/IFC/DEV/IFC4_3/HTML/) explains the concepts used here.
 
 ## How a model is built
 

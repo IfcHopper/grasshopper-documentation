@@ -15,7 +15,7 @@ Edits an IFC space. Unconnected inputs keep their value; the GlobalId is kept. U
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Space** (Sp) \* | IFC Space | item | IfcHopper space to edit. |
+| **Space** (Space) \* | IFC Space | item | IfcHopper space to edit. |
 | **Name** (N) | Text | item | New name. Unconnected: unchanged. Connected but empty: error. |
 | **Description** (D) | Text | item | New description. Unconnected: unchanged. Connected but empty or blank: removes the description. |
 | **Type** (T) | Text | item | New predefined type. Unconnected: unchanged. Connected but empty: clears the type. |
@@ -31,5 +31,5 @@ Edits an IFC space. Unconnected inputs keep their value; the GlobalId is kept. U
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Space** (Sp) | IFC Space | item | Edited IfcHopper space. |
+| **Space** (Space) | IFC Space | item | Edited IfcHopper space. |
 

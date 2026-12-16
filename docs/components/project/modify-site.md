@@ -15,7 +15,7 @@ Edits an IFC site. Unconnected inputs keep their value; the GlobalId is kept. Us
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Site** (Si) \* | IFC Site | item | IfcHopper site to edit. |
+| **Site** (Site) \* | IFC Site | item | IfcHopper site to edit. |
 | **Name** (N) | Text | item | New name. Unconnected: unchanged. Connected but empty: error. |
 | **Description** (D) | Text | item | New description. Unconnected: unchanged. Connected but empty or blank: removes the description. |
 | **Sites** (Si) | IFC Site | list | Nested sites. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
@@ -32,5 +32,5 @@ Edits an IFC site. Unconnected inputs keep their value; the GlobalId is kept. Us
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Site** (Si) | IFC Site | item | Edited IfcHopper site. |
+| **Site** (Site) | IFC Site | item | Edited IfcHopper site. |
 

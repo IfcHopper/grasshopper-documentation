@@ -59,7 +59,7 @@ Deconstruct the model step by step:
 - **Deconstruct Site**, **Deconstruct Facility**, **Deconstruct Storey**, **Deconstruct Facility Part**, **Deconstruct Space** → their children and **Elements**.
 - **Deconstruct Object** → class, type, geometry, colour, parts, openings, material, property sets, classifications, element type and placement.
 
-![Deconstruct Model, Project, Site and Facility](/img/getting-started/read-4-tree.png)
+![Deconstruct Model, Project, Site and Facility](/img/getting-started/read-4-tree-rc.1.png)
 
 Here the project `10 Appartementen Schependomlaan` has one site, with GlobalId `20FpTZCqJy2vhVJYtjuIce`, and one building with six storeys.
 

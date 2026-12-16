@@ -15,7 +15,7 @@ Edits any IFC facility part. Unconnected inputs keep their value; the GlobalId i
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Part** (FP) \* | IFC Facility Part | item | IfcHopper facility part to edit. |
+| **Part** (Part) \* | IFC Facility Part | item | IfcHopper facility part to edit. |
 | **Name** (N) | Text | item | New name. Unconnected: unchanged. Connected but empty: error. |
 | **Description** (D) | Text | item | New description. Unconnected: unchanged. Connected but empty or blank: removes the description. |
 | **Type** (T) | Text | item | New predefined type. Unconnected: unchanged. Connected but empty: clears the type. |
@@ -33,5 +33,5 @@ Edits any IFC facility part. Unconnected inputs keep their value; the GlobalId i
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Part** (FP) | IFC Facility Part | item | Edited IfcHopper facility part. |
+| **Part** (Part) | IFC Facility Part | item | Edited IfcHopper facility part. |
 

@@ -10,6 +10,8 @@ The rules IfcHopper follows, for when you want to know why a model came out the 
 
 New creation, Modify and Deconstruct components with secondary metadata start compact. The bottom arrow shows all advanced parameters; the top arrow collapses unused inputs and outputs, including rows revealed individually with a plus button. Plus reveals the next hidden row at that gap, and minus hides an unused row.
 
+A side (inputs or outputs) does not collapse when it has four parameters or fewer, or when collapsing would hide only one or two rows. **Material**, **Modify Material**, **Deconstruct Model**, **Deconstruct Units**, **Deconstruct Context**, **Deconstruct Classification**, **Deconstruct Pset** and **Deconstruct Material** therefore keep their standard layout, as does the output of **Georeference**.
+
 Connected parameters and inputs with persistent values remain visible. Hiding an unused input or output clears its flatten/graft, reverse and simplify settings. Connected parameters keep their settings; undo restores hidden rows and cleared controls. Setting a tree control alone does not keep an unused input visible.
 
 The saved definition retains the layout choices. Older definitions without these options open expanded. Samples show advanced parameters for discoverability. Buttons and capsule borders remain visible over high-zoom detail panels, including Sunglasses rich capsules.

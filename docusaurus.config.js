@@ -63,7 +63,7 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          // Released 1.0 stays at the root; development docs are available only by direct /next links.
+          // Released 1.0 stays at the root; development docs (/next) and the 1.0 prereleases are available only by direct links.
           lastVersion: '1.0',
           versions: {
             current: {
@@ -79,18 +79,22 @@ const config = {
             '1.0.0-rc.1': {
               label: 'v1.0.0-rc.1',
               banner: 'none',
+              noIndex: true,
             },
             '1.0.0-beta.5': {
               label: 'v1.0.0-beta.5',
               banner: 'none',
+              noIndex: true,
             },
             '1.0.0-beta.4': {
               label: 'v1.0.0-beta.4',
               banner: 'none',
+              noIndex: true,
             },
             '1.0.0-beta.3': {
               label: 'v1.0.0-beta.3',
               banner: 'none',
+              noIndex: true,
             },
             '0.1': {
               label: 'v0.1 (IfcHopperShell)',
@@ -153,7 +157,7 @@ const config = {
           {
             type: 'docsVersionDropdown',
             position: 'right',
-            versions: ['1.0', '1.0.0-rc.1', '1.0.0-beta.5', '1.0.0-beta.4', '1.0.0-beta.3', '0.1'],
+            versions: ['1.0', '0.1'],
           },
           {
             href: 'https://github.com/IfcHopper/grasshopper-code',

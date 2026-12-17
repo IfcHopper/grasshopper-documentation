@@ -33,6 +33,8 @@ The tree follows the IFC rules on what may contain what (e.g. a project holds si
 
 Sites, facilities, parts, spaces, objects and openings take an optional world **Placement** plane; empty means the placement of the parent. IfcHopper writes IFC local placements relative to the parent and gives world planes back when reading. Storeys are placed at their **Elevation**.
 
+Objects placed on a grid, or along a curve with transitions other than clothoids and polynomial curves, have no placement in the model. **Read IFC** warns about them, and a file with them cannot be moved or converted to another IFC version.
+
 ## GlobalIds
 
 Every object has a GlobalId. Create components take one, or derive a stable one from the component and the data, so writing again keeps the same ids. Objects read from a file keep theirs; edits are matched to the file by GlobalId. A GlobalId used twice in a model is an error.

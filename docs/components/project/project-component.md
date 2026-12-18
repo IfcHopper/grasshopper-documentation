@@ -25,6 +25,7 @@ Creates an IFC project (IfcProject) from sites, or from facilities placed direct
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets (Pset and Qto components). Sets with the same name: the last one is kept. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
 | **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. |
+| **Alignments** (Al) | IFC Alignment | list | Alignments of the project. Objects placed along an alignment need it here. Written to IFC4X3 files only. |
 
 ## Outputs
 

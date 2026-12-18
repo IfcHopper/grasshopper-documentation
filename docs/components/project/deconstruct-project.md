@@ -33,4 +33,5 @@ Deconstructs an IFC project. Children of a project read from a file are loaded o
 | **Georeference** (Geo) | IFC Georeference | item | Map conversion of the project. Empty when not georeferenced. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets. Sets of the type are included unless the object has its own set with the same name (From Type on Deconstruct Pset and Deconstruct Qto). |
 | **Classifications** (Cl) | IFC Classification | list | Classification references. References of the type are included unless the object has its own in the same system (From Type on Deconstruct Classification). |
+| **Alignments** (Al) | IFC Alignment | list | Alignments of the project (IFC4X3). Child alignments are listed under their parent alignment. |
 

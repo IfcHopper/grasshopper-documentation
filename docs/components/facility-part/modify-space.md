@@ -23,7 +23,7 @@ Edits an IFC space. Unconnected inputs keep their value; the GlobalId is kept. U
 | **Elements** (E) | IFC Element | list | Contained objects. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets put in place of the sets with the same name, or added; a set without properties deletes the set with its name. Unconnected: unchanged. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references put in place of the references in the same system, or added; a reference without a code removes the references of its system. Unconnected: unchanged. |
-| **Placement** (Pl) | IFC Placement | item | New world placement plane. Unconnected or connected but empty: unchanged. |
+| **Placement** (Pl) | IFC Placement | item | New world placement plane, or a Linear Placement along an alignment. Unconnected or connected but empty: unchanged. |
 
 \* Required.
 

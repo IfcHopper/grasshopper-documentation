@@ -15,7 +15,7 @@ Finds objects in a model or below an object by IFC class, name, GlobalId and pro
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Model** (M) \* | Generic Data | item | IfcHopper model, or a project, site, facility, part, storey, space or object to search below. |
+| **Model** (M) \* | Generic Data | item | IfcHopper model, or a project, site, facility, part, storey, space, object or alignment to search below. |
 | **Classes** (C) | Text | list | IFC classes to include, e.g. IfcBuiltElement. Prefix ! to exclude a class, e.g. !IfcWall. Match any inclusion and no exclusion; exclusion-only lists start from all classes. Subclasses count unless Exact Class is true. Empty: any class. Class names are not regex. |
 | **Exact Class** (EC) | Boolean | item | True: include/exclude only the classes given, not their subclasses. Default: `False`. |
 | **Name** (N) | Text | item | Case-insensitive .NET regular expression. wall matches anywhere; ^(Wall\|Slab) matches either prefix; ^(?!.*temporary).*wall excludes temporary walls. Use ^ and $ to match the whole name. Empty/blank: any name. Whitespace is significant. Matching stops after 100 ms per name. Replaces beta wildcards: use .* for * and . for ?. |

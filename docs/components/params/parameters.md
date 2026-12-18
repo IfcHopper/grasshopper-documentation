@@ -23,6 +23,9 @@ Parameters of the Params panel. They hold IfcHopper objects, e.g. to collect the
 | ![Element Type](/img/components/param-element-type.png) | **Element Type** (ET) | IfcHopper element type, shared by its occurrences. |
 | ![Georeference](/img/components/param-georeference.png) | **Georeference** (Geo) | IfcHopper georeference. Connect a value from the Georeference component, then internalise it to save it on this parameter. |
 | ![Material](/img/components/param-material.png) | **Material** (Mat) | IfcHopper material: a single material or a layer, constituent or profile set. |
-| ![Placement](/img/components/param-placement.png) | **Placement** (Pl) | IfcHopper placement: a world plane in document units. |
+| ![Placement](/img/components/param-placement.png) | **Placement** (Pl) | IfcHopper placement: a world plane in document units, or a position along an alignment from Linear Placement. |
 | ![Property Set](/img/components/param-property-set.png) | **Property Set** (PSet) | IfcHopper property set (IfcPropertySet) or quantity set (IfcElementQuantity). |
 | ![Units](/img/components/param-units.png) | **Units** (U) | IfcHopper project units. Connect a value from the Units component, then internalise it to save it on this parameter. |
+| ![Alignment](/img/components/param-alignment.png) | **Alignment** (Al) | IfcHopper alignment. |
+| ![Alignment Layout](/img/components/param-alignment-layout.png) | **Alignment Layout** (La) | Horizontal, vertical or cant layout of an alignment. |
+| ![Referent](/img/components/param-referent.png) | **Referent** (Re) | IfcHopper referent: a point along an alignment. |

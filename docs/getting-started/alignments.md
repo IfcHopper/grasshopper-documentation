@@ -106,7 +106,7 @@ The station value is not stored on the signal: it is turned into the distance 50
 
 ![Plan, profile and 3D views of the track](/img/getting-started/alignment-4-views.png)
 
-Three components draw an alignment in the viewport. They take an **Interval** between labelled stations and a **Text Size**; left empty, both are chosen to give about ten labels. Here the interval is 50 m and the heights are drawn 20 times larger.
+Three components draw an alignment in the viewport. They take an **Interval** between labelled stations and a **Text Size**; left empty, both are chosen to give about ten labels. Here the interval is 50 m, and the profile draws the heights 20 times larger while the 3D view stays at true scale.
 
 - **Alignment Plan View**: the line in plan, coloured by segment type (blue straights, red arcs, purple transitions), with station ticks, the type, radii and length of each segment, and the referents.
 
@@ -116,9 +116,9 @@ Three components draw an alignment in the viewport. They take an **Interval** be
 
 ![Profile view, heights ×20](/img/getting-started/alignment-4-profile.png)
 
-- **Alignment 3D View**: the line with the profile as a transparent surface down to a datum, station posts and the referents.
+- **Alignment 3D View**: the line with the profile as a transparent surface down to a datum, station posts and the referents. It also has a **Vertical Scale**, at 1 unless connected.
 
-![3D view, heights ×20](/img/getting-started/alignment-4-3d.png)
+![3D view, true scale](/img/getting-started/alignment-4-3d.png)
 
 Stations follow the referents, including jumps: `1+234.5` in metres, `12+34.5` in feet. **Bake** adds the drawing with its text to the Rhino document; each bake adds new objects. The **Distances** output gives the distances of the labelled stations, for Linear Placement.
 

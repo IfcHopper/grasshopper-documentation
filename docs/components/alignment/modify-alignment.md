@@ -26,6 +26,7 @@ Edits an alignment (IfcAlignment). Unconnected inputs keep their value; the Glob
 | **Referents** (Re) | IFC Referent | list | Stations and other points along the alignment. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. Referents from Deconstruct Alignment stay the same objects in the file; a new one with the GlobalId of one of them replaces its data. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets put in place of the sets with the same name, or added; a set without properties deletes the set with its name. Unconnected: unchanged. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references put in place of the references in the same system, or added; a reference without a code removes the references of its system. Unconnected: unchanged. |
+| **Alignments** (Als) | IFC Alignment | list | Child alignments, which use the horizontal layout of this one. New ones come from Alignment without a horizontal layout. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
 
 \* Required.
 

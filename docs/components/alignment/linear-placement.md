@@ -9,18 +9,19 @@ sidebar_label: Linear Placement
 ![Linear Placement](/img/components/linear-placement.png) 
 **Linear Placement** (LinPlace) · IfcHopper > Alignment
 
-Placement at a distance along an alignment (IfcLinearPlacement). Connect it to a Placement input: the object stays linked to the alignment in IFC4X3 files. The alignment must be in the same project. The placement also converts to a plane, e.g. to orient geometry. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
+Placement at a distance or a station along an alignment (IfcLinearPlacement). Connect it to a Placement input: the object stays linked to the alignment in IFC4X3 files. The alignment must be in the same project. The placement also converts to a plane, e.g. to orient geometry. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
 
 ## Inputs
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Alignment** (Al) \* | IFC Alignment | item | IfcHopper alignment of the model the object is in. |
-| **Distance** (Di) \* | Number | item | Distance along the horizontal curve of the alignment in document units. This is not the station value. |
+| **Distance** (Di) | Number | item | Distance along the horizontal curve of the alignment in document units, from its start. This is not the station value: give that to Station instead. |
 | **Lateral** (La) | Number | item | Horizontal offset in document units, positive to the left. Default: `0`. |
 | **Vertical** (Ve) | Number | item | Vertical offset in document units, positive upwards. Default: `0`. |
 | **Axes** (Ax) | Plane | item | Orientation relative to the alignment: in this plane, world X is the direction of the alignment, Y its left and Z up. The origin is ignored. Empty: X along the alignment, level. |
 | **Follow Cant** (FC) | Boolean | item | True: raised and tilted with the cant, e.g. for sleepers. False: upright at the height of the vertical layout, e.g. for signals. No effect without cant. Default: `False`. |
+| **Station** (St) | Number | item | Station value in document units, instead of Distance. Stations come from the referents of the alignment with a station (e.g. Start Station), including jumps; without them the station is the distance. A station that a jump skips is an error; one that a jump back repeats takes the first place, with a warning. |
 
 \* Required.
 

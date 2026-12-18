@@ -29,4 +29,5 @@ Deconstructs a placement along an alignment. The outputs match the inputs of Lin
 | **Vertical** (Ve) | Number | item | Vertical offset in document units, positive upwards. |
 | **Axes** (Ax) | Plane | item | Orientation relative to the alignment: X is its direction, Y its left and Z up. |
 | **Follow Cant** (FC) | Boolean | item | True when the placement is raised and tilted with the cant. |
+| **Station** (St) | Number | item | Station value at the distance in document units, from the referents of the alignment with a station; the distance when there are none. |
 

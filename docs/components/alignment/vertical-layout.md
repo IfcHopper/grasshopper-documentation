@@ -16,12 +16,13 @@ Heights of an alignment by distance along its horizontal layout (IfcAlignmentVer
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Start Height** (H) | Number | item | Height at the start in document units. Empty: 0. Not used with Curve. |
-| **Types** (T) | Text | list | Type of each segment: CONSTANTGRADIENT, CIRCULARARC, PARABOLICARC. |
+| **Types** (T) | Text | list | Type of each segment: CONSTANTGRADIENT, CIRCULARARC, PARABOLICARC, CLOTHOID. |
 | **Lengths** (L) | Number | list | Length of each segment along the horizontal layout in document units, not along the slope. |
 | **Start Gradients** (G0) | Number | list | Gradient at the start of each segment as a ratio, e.g. 0.02 for 2 %, positive when rising. Empty item: the end gradient of the segment before. |
-| **End Gradients** (G1) | Number | list | Gradient at the end of each segment as a ratio. Empty item: equal to the start for a constant gradient, from the radius for arcs and parabolas. |
-| **Radii** (R) | Number | list | Radius of arcs, and of parabolas at their vertex, in document units: positive in sags, negative on crests. Only needed without an end gradient. |
+| **End Gradients** (G1) | Number | list | Gradient at the end of each segment as a ratio. Empty item: equal to the start for a constant gradient, from the radius for arcs and parabolas. Leave it empty for clothoids: it follows from their radii. |
+| **Radii** (R) | Number | list | Radius of arcs, and of parabolas at their vertex, in document units: positive in sags, negative on crests. Only needed without an end gradient. For clothoids: the radius at the start, 0 or empty where straight. |
 | **Curve** (C) | Curve | item | Curve to use instead of the other inputs, in the world XY plane: X is the distance along, Y the height, in document units. Lines, arcs and parabolas (degree 2 with a vertical axis); other spans are an error. |
+| **End Radii** (R1) | Number | list | Radius at the end of each clothoid in document units, like Radii; 0 or empty where straight. The radius changes linearly in curvature along the slope. Ignored by other types. |
 
 ## Outputs
 

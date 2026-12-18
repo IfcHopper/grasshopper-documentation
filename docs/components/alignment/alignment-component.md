@@ -9,7 +9,7 @@ sidebar_label: Alignment
 ![Alignment](/img/components/alignment-component.png) 
 **Alignment** (Alignment) · IfcHopper > Alignment
 
-Creates an alignment (IfcAlignment) from its layouts. Connect it to the Alignments input of Project. Alignments are written to IFC4X3 files; IFC4 and IFC2X3 have none. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
+Creates an alignment (IfcAlignment) from its layouts. Connect it to the Alignments input of Project, or, without a horizontal layout, to that of another alignment as a child alignment with other heights. Alignments are written to IFC4X3 files; IFC4 and IFC2X3 have none. Use the bottom arrow to show advanced parameters and the top arrow to collapse them; connected parameters and inputs with persistent values stay visible.
 
 ## Inputs
 
@@ -18,7 +18,7 @@ Creates an alignment (IfcAlignment) from its layouts. Connect it to the Alignmen
 | **Name** (N) | Text | item | Alignment name. Default: `Alignment`. |
 | **Description** (D) | Text | item | Alignment description. |
 | **Type** (T) | Text | item | Type, e.g. Railway or Road. IFC defines no predefined values; it is written as USERDEFINED with the value as object type. |
-| **Horizontal** (H) \* | IFC Alignment Layout | item | Horizontal layout. |
+| **Horizontal** (H) | IFC Alignment Layout | item | Horizontal layout. Empty: a child alignment, which uses the horizontal layout of the alignment it is connected to and needs a vertical layout. |
 | **Vertical** (V) | IFC Alignment Layout | item | Vertical layout. Empty: an alignment in plan only, at height 0. |
 | **Cant** (Ca) | IFC Alignment Layout | item | Cant layout, e.g. for a railway track. Needs a vertical layout. Empty: no cant. |
 | **Start Station** (SS) | Number | item | Station value at the start in document units, written as a referent (IfcReferent) there. Empty: no referent. Distances along the alignment always start at 0. |
@@ -26,8 +26,7 @@ Creates an alignment (IfcAlignment) from its layouts. Connect it to the Alignmen
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
 | **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. |
 | **Referents** (Re) | IFC Referent | list | Stations and other points along the alignment, written in the order of their distance. Empty: none. |
-
-\* Required.
+| **Alignments** (Als) | IFC Alignment | list | Child alignments: other vertical layouts, and cant, along the horizontal layout of this one, e.g. the two rails of a track or the edges of a road. Make them with Alignment without a horizontal layout. Empty: none. |
 
 ## Outputs
 

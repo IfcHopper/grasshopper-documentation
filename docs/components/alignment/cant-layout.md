@@ -15,7 +15,7 @@ Raising of both rails by distance along the horizontal layout (IfcAlignmentCant)
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Types** (T) \* | Text | list | Type of each segment: CONSTANTCANT, LINEARTRANSITION, BLOSSCURVE, COSINECURVE, SINECURVE. |
+| **Types** (T) \* | Text | list | Type of each segment: CONSTANTCANT, LINEARTRANSITION, HELMERTCURVE, BLOSSCURVE, COSINECURVE, SINECURVE, VIENNESEBEND. |
 | **Lengths** (L) \* | Number | list | Length of each segment along the horizontal layout in document units. |
 | **Start Cant Left** (L0) | Number | list | Raising of the left rail at the start of each segment, in document units above the vertical layout. Empty item: the end value of the segment before, or 0 for the first. |
 | **End Cant Left** (L1) | Number | list | Raising of the left rail at the end of each segment. Empty item: equal to the start. |

@@ -16,11 +16,12 @@ Layout of an alignment in plan (IfcAlignmentHorizontal), from segment types, len
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Start** (S) | Plane | item | Start point, with X along the start direction, level and with Z up. Empty: world XY. The height comes from the vertical layout. Not used with Curve. |
-| **Types** (T) | Text | list | Type of each segment: LINE, CIRCULARARC, CLOTHOID, CUBIC, BLOSSCURVE, COSINECURVE, SINECURVE. |
+| **Types** (T) | Text | list | Type of each segment: LINE, CIRCULARARC, CLOTHOID, CUBIC, HELMERTCURVE, BLOSSCURVE, COSINECURVE, SINECURVE, VIENNESEBEND. |
 | **Lengths** (L) | Number | list | Length of each segment in document units. |
 | **Start Radii** (R0) | Number | list | Radius at the start of each segment in document units: positive turning left, negative turning right, 0 when straight. Empty: straight. |
 | **End Radii** (R1) | Number | list | Radius at the end of each segment, like Start Radii. Empty: equal to the start. Transitions need different radii. |
 | **Curve** (C) | Curve | item | Curve of lines and arcs to use instead of the other inputs. It must be level; its height is not used. Other spans are an error: use the lists for transitions. |
+| **Gravity Heights** (GH) | Number | list | Height of the gravity centre line above the track for each segment in document units, needed by Viennese bends and ignored by other types. Empty: none. |
 
 ## Outputs
 

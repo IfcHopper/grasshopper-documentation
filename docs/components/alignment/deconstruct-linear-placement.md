@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 11
 title: Deconstruct Linear Placement
 sidebar_label: Deconstruct Linear Placement
 ---

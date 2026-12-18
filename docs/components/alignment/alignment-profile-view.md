@@ -1,5 +1,5 @@
 ---
-sidebar_position: 14
+sidebar_position: 16
 title: Alignment Profile View
 sidebar_label: Alignment Profile View
 ---
@@ -9,7 +9,7 @@ sidebar_label: Alignment Profile View
 ![Alignment Profile View](/img/components/alignment-profile-view.png) 
 **Alignment Profile View** (AlProfile) · IfcHopper > Alignment
 
-Draws the heights of an alignment as a long section on a plane: distance along the alignment to the right (plane X), height upwards (plane Y). Shows a grid of stations and heights, constant gradients in blue with their gradient and length, vertical arcs and parabolas in red with their radius, length and the intersection of their tangents (PVI), and the referents. Heights are world Z, without cant. Draws only in the Rhino viewport; Bake adds the drawing, with its text, to the Rhino document.
+Draws the heights of an alignment as a long section on a plane: distance along the alignment to the right (plane X), height upwards (plane Y). Shows a grid of stations and heights, constant gradients in blue with their gradient and length, vertical arcs and parabolas in red with their radius, length and the intersection of their tangents (PVI), the referents, and the existing ground when given. Heights are world Z, without cant. Draws only in the Rhino viewport; Bake adds the drawing, with its text, to the Rhino document.
 
 ## Inputs
 
@@ -21,6 +21,7 @@ Draws the heights of an alignment as a long section on a plane: distance along t
 | **Plane** (P) | Plane | item | Plane of the drawing. Its origin is distance 0 at the Datum height, X points along the alignment and Y up. Default: `World XY`. |
 | **Vertical Scale** (VS) | Number | item | Exaggeration of the heights, e.g. 10 to draw heights ten times larger than distances. Default: `1`. |
 | **Datum** (D) | Number | item | Height at the bottom of the drawing, in document units. Empty: the round height below the lowest point. |
+| **Ground** (G) | Curve | list | Existing ground as distance/height curves in the world XY plane: X is the distance along, Y the height, in document units, as Ground Profile gives them. Drawn in brown under the line. Without a vertical layout, the line of the alignment is not drawn, only the ground. |
 
 \* Required.
 
@@ -30,6 +31,6 @@ Draws the heights of an alignment as a long section on a plane: distance along t
 | --- | --- | --- | --- |
 | **Distances** (Di) | Number | list | Distance along the alignment of each labelled station, in document units. Connect to Linear Placement to place objects at the stations. |
 | **Stations** (St) | Number | list | Station value of each labelled station, in document units. |
-| **Curve** (C) | Curve | item | The profile as drawn: a polyline on the plane, within the document tolerance before the vertical scale. |
+| **Curve** (C) | Curve | item | The profile as drawn: a polyline on the plane, within the document tolerance before the vertical scale. Empty when only the ground is drawn. |
 | **Datum** (D) | Number | item | Height at the bottom of the drawing, in document units. |
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 13
+sidebar_position: 15
 title: Alignment Plan View
 sidebar_label: Alignment Plan View
 ---

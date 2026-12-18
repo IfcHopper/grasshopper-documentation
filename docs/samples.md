@@ -30,5 +30,6 @@ Unzip them anywhere and open the definitions in Rhino 8 or 9 with IfcHopper inst
 | 16 Move model near origin | Translate a survey model in X/Y while preserving projected map positions through its georeference. |
 | 17 Class colours | Native Custom Preview with stable class colours, exact overrides and a wildcard fallback. |
 | 18 Alignment | A railway alignment from lists (clothoids, parabola, cant, stations every 100 m) with sleepers and signals placed along it, its plan, profile and 3D views, and a road alignment from Rhino curves. |
+| 19 Alignment from Vertices | A road set out in the order a designer works: straights between vertices with a radius and clothoids at each, the plan draped over a terrain mesh for the existing ground, then gradients between vertical vertices with a parabola at each; the long section over the ground. |
 
 Samples that write a file write it to the `ifc` folder next to the definition. The **Write** toggle is saved off: set it to true to write. The `ifc` folder already holds the files the samples write, so samples 02, 13 and 15 have a file to read.

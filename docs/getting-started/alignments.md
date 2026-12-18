@@ -28,6 +28,16 @@ All segment types of IFC 4.3 can be created:
 
 Transitions need different radii at their start and end. A Viennese bend also needs the height of its gravity centre line above the track (**Gravity Heights** of Horizontal Layout) and a cant layout, since the change of cant turns it. A vertical clothoid takes its radius at the start from **Radii** and at the end from **End Radii** of Vertical Layout; its end gradient follows from them, so leave its End Gradients item empty. Rhino has no clothoids, so a Rhino curve with spans other than lines and arcs (and parabolas in height) is an error that names the span: give transitions by the lists.
 
+### Design from vertices
+
+A designer usually sets out a line in another order: the straights first, then a curve at each corner; the existing ground along it; then the gradients, then the vertical curves. Three components follow that order and give the same layouts, so the rest of this guide applies unchanged. Sample **19 Alignment from Vertices** builds a road this way.
+
+- **Horizontal Layout from Vertices** takes the **Vertices** where the straights meet (the corners of a polyline) and, at each vertex between the first and the last, a **Radius** and the lengths of the **Transitions In** and **Out** (0 for none; by default clothoids). The side of each curve follows from the vertices. It gives the layout and, per vertex, the deflection, the tangent lengths and the distances where the curve starts and ends.
+- **Ground Profile** drapes an alignment that has only its plan over the terrain (meshes, surfaces or Breps) and gives the existing ground as heights and as a distance/height curve. Connect that curve to the **Ground** input of **Alignment Profile View**: it is drawn in brown, alone until the alignment has heights. The ground is not written to IFC.
+- **Vertical Layout from Vertices** takes the **Stations** and **Heights** where the gradients meet, the first and last at the ends of the plan, and a **Radius** for the parabola (or circular arc) at each vertex in between.
+
+Curves that do not fit are errors naming the vertex: a curve that needs more of a straight than there is, transitions that turn further than the corner, or two curves that overlap. Make the radii or transitions smaller, or move the vertices apart. IFC keeps only the segments: reading the file gives the layouts, not the vertices.
+
 ## 2. Create the alignment
 
 ![The track with stations and the drainage channel as its child alignment](/img/getting-started/alignment-2-alignment.png)

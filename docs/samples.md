@@ -6,7 +6,7 @@ sidebar_label: Samples
 
 Grasshopper definitions, one per workflow, with the IFC files they write.
 
-**[Download the samples (zip)](pathname:///files/ifchopper-samples-1.0.1.zip)**
+**[Download the samples (zip)](pathname:///files/ifchopper-samples-1.0.2.zip)**
 
 Unzip them anywhere and open the definitions in Rhino 8 or 9 with IfcHopper installed. Each one explains its steps in groups on the canvas. Geometry is built in Grasshopper and sizes are in metres: the Rhino document units are respected, but the samples are easiest to follow in a metre document.
 
@@ -17,7 +17,7 @@ Unzip them anywhere and open the definitions in Rhino 8 or 9 with IfcHopper inst
 | 03 Units, contexts and georeference | A millimetre file with subcontexts, true north and a map conversion, read back. |
 | 04 Infrastructure | Road, bridge, railway and marine facility with typed facility parts (nested) and their elements. |
 | 05 Spaces | Spaces in a storey and on the site, a partial space, furniture in a space, Pset_SpaceCommon. |
-| 06 Geometry and colour | Brep, mesh and extrusion geometry, colours with transparency, an element assembly. |
+| 06 Geometry and colour | Brep, mesh and extrusion geometry, colours with transparency, an element assembly, Colour Preview. |
 | 07 Types and blocks | Element types from Grasshopper geometry and from a Rhino block, placed by objects. Open `07 Types and blocks.3dm` first. |
 | 08 Materials | Materials with a property set, a layer set and a constituent set; an object showing its type's material. |
 | 09 Property and quantity sets | Standard and custom property sets, a quantity set, deconstructing them, replacing and deleting sets on Modify Object. |

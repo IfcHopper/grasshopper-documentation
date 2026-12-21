@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 14
 title: Deconstruct Alignment
 sidebar_label: Deconstruct Alignment
 ---
@@ -30,12 +30,15 @@ Deconstructs an IFC alignment into its layouts, its line and its referents. Use 
 | **Curve** (C) | Curve | item | The alignment as a polycurve in world coordinates. Straights are lines, and arcs at constant height or on a straight are arcs. Transitions and curves with a gradient are NURBS curves within the document tolerance. With cant, the height is that of the track centre. |
 | **Plan Curve** (PC) | Curve | item | The horizontal curve only, as a polycurve in the XY plane of the alignment's placement. Straights are lines, circular curves are arcs, and transitions are NURBS curves within the document tolerance. |
 | **Length** (L) | Number | item | Length of the horizontal curve in document units. Distances along the alignment are measured on it. |
-| **Horizontal** (H) | IFC Alignment Layout | item | Horizontal layout. A child alignment gives that of its parent. Empty when the file only has a curve. |
+| **Horizontal** (H) | IFC Alignment Layout | item | Horizontal layout. A child alignment gives that of its parent. Empty when the file only has a curve, and for an offset alignment. |
 | **Vertical** (V) | IFC Alignment Layout | item | Vertical layout. Empty when there is none. |
 | **Cant** (Ca) | IFC Alignment Layout | item | Cant layout. Empty when there is none. |
 | **Referents** (Re) | IFC Referent | list | Stations and other points along the alignment. |
-| **Alignments** (Al) | IFC Alignment | list | Child alignments, which use the horizontal layout of this one. |
+| **Alignments** (Al) | IFC Alignment | list | Child alignments, which use the horizontal layout of this one, and offset alignments along it. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets. Sets of the type are included unless the object has its own set with the same name (From Type on Deconstruct Pset and Deconstruct Qto). |
 | **Classifications** (Cl) | IFC Classification | list | Classification references. References of the type are included unless the object has its own in the same system (From Type on Deconstruct Classification). |
 | **Placement** (Pl) | Plane | item | World placement plane in document units. Empty when unknown. |
+| **Offset Distances** (OD) | Number | list | Offset alignment: distances along its parent in document units at which its offsets are given. Empty for other alignments. |
+| **Lateral Offsets** (OL) | Number | list | Offset alignment: horizontal offsets from the line of its parent in document units, positive to the left, one per distance. |
+| **Vertical Offsets** (OV) | Number | list | Offset alignment: vertical offsets from the line of its parent in document units, positive upwards, one per distance. |
 

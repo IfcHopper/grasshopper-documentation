@@ -26,7 +26,7 @@ Creates an alignment (IfcAlignment) from its layouts. Connect it to the Alignmen
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
 | **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. |
 | **Referents** (Re) | IFC Referent | list | Stations and other points along the alignment, written in the order of their distance. Empty: none. |
-| **Alignments** (Als) | IFC Alignment | list | Child alignments: other vertical layouts, and cant, along the horizontal layout of this one, e.g. the two rails of a track or the edges of a road. Make them with Alignment without a horizontal layout. Empty: none. |
+| **Alignments** (Als) | IFC Alignment | list | Child alignments: other vertical layouts, and cant, along the horizontal layout of this one, made with Alignment without a horizontal layout; and offset alignments along this one, e.g. the edges of a road, made with Offset Alignment. Empty: none. |
 
 ## Outputs
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 12
+sidebar_position: 17
 title: Deconstruct Referent
 sidebar_label: Deconstruct Referent
 ---
@@ -32,4 +32,8 @@ Deconstructs a referent: a station or another point along an alignment. Use the 
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets. Sets of the type are included unless the object has its own set with the same name (From Type on Deconstruct Pset and Deconstruct Qto). |
 | **Classifications** (Cl) | IFC Classification | list | Classification references. References of the type are included unless the object has its own in the same system (From Type on Deconstruct Classification). |
 | **Placement** (Pl) | Plane | item | World placement plane in document units. Empty when unknown. |
+| **Side** (Si) | Text | item | Width or superelevation event: LEFT, RIGHT or BOTH. Empty for other referents. |
+| **Width** (W) | Number | item | Width event: the width from the line in document units, on the side or on each side (Pset_Width NominalWidth). |
+| **Superelevation** (SE) | Number | item | Superelevation event: the cross slope as a ratio, positive rising away from the line. |
+| **Transition** (Tr) | Text | item | Width event: LINEAR, or CONST when the previous width holds up to here. |
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 10
+sidebar_position: 15
 title: Deconstruct Layout
 sidebar_label: Deconstruct Layout
 ---

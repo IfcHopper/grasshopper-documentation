@@ -36,4 +36,5 @@ Deconstructs any IFC facility (building, road, bridge, railway, marine facility,
 | **Classifications** (Cl) | IFC Classification | list | Classification references. References of the type are included unless the object has its own in the same system (From Type on Deconstruct Classification). |
 | **Placement** (Pl) | Plane | item | World placement plane in document units. Empty when unknown. |
 | **Linear Placement** (LP) | IFC Placement | item | Placement with its position along an alignment (IfcLinearPlacement); see Deconstruct Linear Placement. Empty for other placements. |
+| **Alignments** (Als) | IFC Alignment | list | Alignments the facility references (IfcRelReferencedInSpatialStructure). |
 

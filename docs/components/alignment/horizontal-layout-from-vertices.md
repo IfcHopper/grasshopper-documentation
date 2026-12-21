@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 title: Horizontal Layout from Vertices
 sidebar_label: Horizontal Layout from Vertices
 ---

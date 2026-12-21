@@ -1,5 +1,5 @@
 ---
-sidebar_position: 8
+sidebar_position: 12
 title: Vertical Layout from Vertices
 sidebar_label: Vertical Layout from Vertices
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 16
+sidebar_position: 21
 title: Alignment Profile View
 sidebar_label: Alignment Profile View
 ---

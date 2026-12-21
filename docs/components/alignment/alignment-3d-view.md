@@ -1,5 +1,5 @@
 ---
-sidebar_position: 14
+sidebar_position: 19
 title: Alignment 3D View
 sidebar_label: Alignment 3D View
 ---

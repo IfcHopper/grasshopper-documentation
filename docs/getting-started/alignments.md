@@ -4,7 +4,7 @@ title: Work with alignments
 sidebar_label: Work with alignments
 ---
 
-This guide creates a railway alignment with stations and a drainage channel along it, places signals by station, draws it in plan, profile and 3D, and then gives the alignment of the written file other heights. Alignments are an IFC 4.3 concept: they are read from and written to IFC4X3 files only. Download the [definition](pathname:///files/getting-started-alignment.gh) and the [edit definition](pathname:///files/getting-started-alignment-edit.gh); sample **18 Alignment** on the [samples](../samples) page builds a larger example. The components are in the **6 - Alignment** panel.
+This guide creates a railway alignment with stations and a drainage channel along it, places signals by station, draws it in plan, profile and 3D, and then gives the alignment of the written file other heights. A second part builds a road from a sketched line, with its widths, cross slopes and edges, a footpath beside it and the road facility that runs along it. Alignments are an IFC 4.3 concept: they are read from and written to IFC4X3 files only. Download the [definition](pathname:///files/getting-started-alignment.gh), the [edit definition](pathname:///files/getting-started-alignment-edit.gh) and the [road definition](pathname:///files/getting-started-alignment-road.gh); samples **18 Alignment** and **19 Alignment from Vertices** on the [samples](../samples) page build larger examples. The components are in the **6 - Alignment** panel.
 
 ## 1. Build the layouts
 
@@ -53,8 +53,8 @@ Connect the alignment to the **Alignments** input, the last one, of **Project**.
 In the file, the alignment nests its three layouts, which nest their segments. The curves derived from them are its representation: the plan curve (`IfcCompositeCurve`), the gradient curve on it with the heights, and the segmented reference curve with the cant. The stations are referents with `Pset_Stationing`, nested in the order of their distance. The child alignment is aggregated to the track; it nests only its own vertical layout, and its gradient curve uses the plan curve of the track (`#18`):
 
 ```
-#10=IFCALIGNMENT('1K9pfJ0zXPYeo$uScAERnQ',$,'Track 1',$,'Railway',#11,#232,.USERDEFINED.);
-#17=IFCALIGNMENTHORIZONTAL('1izu8sp_DHaQkvb2GeD1VV',$,$,$,$,#14,$);
+#10=IFCALIGNMENT('1pVDrGVVHPURohSzT3pU6i',$,'Track 1',$,'Railway',#11,#232,.USERDEFINED.);
+#17=IFCALIGNMENTHORIZONTAL('08ILh47HzQ9vSMYbddr0Wx',$,$,$,$,#14,$);
 #18=IFCCOMPOSITECURVE((#38,#46,#54,#62,#70,#78),.U.);
 #21=IFCALIGNMENTHORIZONTALSEGMENT($,$,#22,0.,0.,0.,100.,$,.LINE.);
 #23=IFCALIGNMENTHORIZONTALSEGMENT($,$,#24,0.,0.,500.,60.,$,.CLOTHOID.);
@@ -63,28 +63,28 @@ In the file, the alignment nests its three layouts, which nest their segments. T
 #39=IFCCLOTHOID(#40,173.20508075688772);
 #46=IFCCURVESEGMENT(.CONTSAMEGRADIENTSAMECURVATURE.,#43,IFCLENGTHMEASURE(0.),IFCLENGTHMEASURE(60.),#39);
 ...
-#99=IFCALIGNMENTVERTICAL('1Y$HRrX1DP0wUJmmWpmVvf',$,$,$,$,#14,$);
+#99=IFCALIGNMENTVERTICAL('38Hiaf1ZzLIObc4HMemMRs',$,$,$,$,#14,$);
 #100=IFCGRADIENTCURVE((#112,#120,#128,#136),.U.,#18,$);
 #102=IFCALIGNMENTVERTICALSEGMENT($,$,0.,200.,0.,0.02,0.02,$,.CONSTANTGRADIENT.);
 #103=IFCALIGNMENTVERTICALSEGMENT($,$,200.,100.,4.,0.02,-0.02,-2500.,.PARABOLICARC.);
 ...
-#150=IFCALIGNMENTCANT('2R1dqiz9DJlu61v11_hC2s',$,$,$,$,#14,$,1.5);
+#150=IFCALIGNMENTCANT('1wVPBstCjJIOP9yUWqB7Eg',$,$,$,$,#14,$,1.5);
 #151=IFCSEGMENTEDREFERENCECURVE((#166,#175,#184,#193,#202,#211),.U.,#100,$);
 #154=IFCALIGNMENTCANTSEGMENT($,$,100.,60.,0.,0.,0.,0.1,.LINEARTRANSITION.);
 ...
-#231=IFCRELNESTS('1ochf4KvTS6g0LHqn9zSSK',$,$,$,#10,(#17,#99,#150));
+#231=IFCRELNESTS('1swpraY41HsxoeH870Ikrn',$,$,$,#10,(#17,#99,#150));
 #233=IFCSHAPEREPRESENTATION(#82,'Axis','Curve3D',(#151));
 #234=IFCSHAPEREPRESENTATION(#82,'FootPrint','Curve2D',(#18));
-#244=IFCREFERENT('3IZHZu5pfTQ9_j$GdAHSlp',$,'km 1+100',$,$,#247,$,.STATION.);
-#246=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(100.),$,$,$,#100);
-#251=IFCPROPERTYSINGLEVALUE('Station',$,IFCLENGTHMEASURE(1100.),$);
+#246=IFCREFERENT('2EG4xfxDrQlObKXjCw7zmZ',$,'km 1+100',$,$,#251,$,.STATION.);
+#248=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(100.),$,$,$,#100);
+#255=IFCPROPERTYSINGLEVALUE('Station',$,IFCLENGTHMEASURE(1100.),$);
 ...
-#286=IFCRELNESTS('2mcuECdeLP48x961Zmqza8',$,$,$,#10,(#235,#244,#253,#264,#275));
-#287=IFCALIGNMENT('0GsPEm_M1LdgyvGpl9gZmU',$,'Track 1 drainage',$,$,#288,#322,$);
-#295=IFCGRADIENTCURVE((#305,#313),.U.,#18,$);
-#297=IFCALIGNMENTVERTICALSEGMENT($,$,0.,470.,-1.,-0.005,-0.005,$,.CONSTANTGRADIENT.);
-#321=IFCRELNESTS('3clCWEat1KYfLsTv0oAYnw',$,$,$,#287,(#294));
-#325=IFCRELAGGREGATES('1gYkp89uLI5wxfzNY64$UU',$,$,$,#10,(#287));
+#296=IFCRELNESTS('3fJLYvwz9S5AEDnDLlhTn3',$,$,$,#10,(#235,#246,#257,#270,#283));
+#297=IFCALIGNMENT('1$gFrbGGHLqRbX1W$_DhLC',$,'Track 1 drainage',$,$,#298,#332,$);
+#305=IFCGRADIENTCURVE((#315,#323),.U.,#18,$);
+#307=IFCALIGNMENTVERTICALSEGMENT($,$,0.,470.,-1.,-0.005,-0.005,$,.CONSTANTGRADIENT.);
+#331=IFCRELNESTS('1zCxyd4qfO$wTwr52yp8IA',$,$,$,#297,(#304));
+#335=IFCRELAGGREGATES('0zufkkSD9MVeaMzwog5S99',$,$,$,#10,(#297));
 ```
 
 Each layout ends with a segment of length 0, as IFC 4.3 requires.
@@ -100,17 +100,21 @@ Connect the result to the **Placement** input of Object, Site, Facility, Facilit
 In an IFC4X3 file the object stays linked to the alignment: it is written as an `IfcLinearPlacement` on the gradient curve, with its position in `CartesianPosition` for applications that do not evaluate alignments, and the alignment positions it with an `IfcRelPositions`. The alignment must be in the same project. In IFC4 and IFC2X3 files the object is written at a fixed position, with a warning.
 
 ```
-#330=IFCSIGNAL('3j5A6krKXHDPn5_5Kdd49S',$,'Signal',$,$,#333,#1716,$,$);
-#331=IFCAXIS2PLACEMENTLINEAR(#332,$,$);
-#332=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(50.),-3.,$,$,#100);
-#333=IFCLINEARPLACEMENT(#11,#331,#334);
-#334=IFCAXIS2PLACEMENT3D(#335,$,$);
-#335=IFCCARTESIANPOINT((50.,-3.,1.));
+#340=IFCSIGNAL('3uDSpsmrjSgwWdrkcxK64j',$,'Signal',$,$,#345,#1728,$,$);
+#341=IFCAXIS2PLACEMENTLINEAR(#342,#343,#344);
+#342=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(50.),-3.,$,$,#100);
+#343=IFCDIRECTION((0.,0.,1.));
+#344=IFCDIRECTION((1.,0.,0.));
+#345=IFCLINEARPLACEMENT(#11,#341,#346);
+#346=IFCAXIS2PLACEMENT3D(#347,$,$);
+#347=IFCCARTESIANPOINT((50.,-3.,1.));
 ...
-#4495=IFCRELPOSITIONS('0nZl8L7uzK8fdvWdKtoRQ5',$,$,$,#10,(#330,#1717,#3105));
+#4511=IFCRELPOSITIONS('1ZTkUsnQPQpgA02iJF7cxA',$,$,$,#10,(#340,#1729,#3119));
 ```
 
 The station value is not stored on the signal: it is turned into the distance 50, which is what IFC stores.
+
+The two directions of `IfcAxis2PlacementLinear` (`#343`, `#344`) are the up and forward directions of the object, in the coordinate system of the alignment, the same as those of `CartesianPosition`. IfcHopper always writes them: without them, applications differ on whether an object on a gradient tilts with it. The signal stands upright, so up is `(0,0,1)` even though the track rises 2 % here. IFC 4.3 does not say clearly whether these directions are measured in the coordinate system of the alignment or relative to the line; IfcHopper writes them as IfcOpenShell (and so Bonsai) reads them, and software that reads them relative to the line turns the objects by the direction of the alignment.
 
 ## 4. Draw it
 
@@ -140,29 +144,101 @@ Stations follow the referents, including jumps: `1+234.5` in metres, `12+34.5` i
 
 **Modify Alignment** changes the name, type, layouts, start station, referents and child alignments of an alignment of the file. Connect it to **Apply Edits**, as for the other Modify components. Here a new Vertical Layout gives the track 1.5 % up from 1 m, a longer crest and 1 % down.
 
-When the file is written, only the segments of the changed layout are written anew; the alignment, its other layouts, its curves and the objects along it keep their entities. The objects along the alignment move with it, with their geometry and parts, and keep their links. Compared with step 3, the gradient curve `#100` has new segments, and the signal at the same distance gets the new height in its Cartesian position:
+When the file is written, only the segments of the changed layout are written anew; the alignment, its other layouts, its curves and the objects along it keep their entities. The objects along the alignment move with it, with their geometry and parts, and keep their links. Compared with step 3, the gradient curve `#100` has new segments, and the signal at the same distance gets the new height in its Cartesian position and its directions written again, as they turn with the line where it changes direction:
 
 ```
-#100=IFCGRADIENTCURVE((#4507,#4515,#4523,#4531),.U.,#18,$);
+#100=IFCGRADIENTCURVE((#4523,#4531,#4539,#4547),.U.,#18,$);
 ...
-#330=IFCSIGNAL('3j5A6krKXHDPn5_5Kdd49S',$,'Signal',$,$,#333,#1716,$,$);
-#331=IFCAXIS2PLACEMENTLINEAR(#332,$,$);
-#332=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(50.),-3.,$,$,#100);
-#333=IFCLINEARPLACEMENT(#11,#331,#4561);
+#340=IFCSIGNAL('3uDSpsmrjSgwWdrkcxK64j',$,'Signal',$,$,#345,#1728,$,$);
+#341=IFCAXIS2PLACEMENTLINEAR(#342,#4587,#4588);
+#342=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(50.),-3.,$,$,#100);
+#345=IFCLINEARPLACEMENT(#11,#341,#4589);
 ...
-#4497=IFCALIGNMENTVERTICALSEGMENT($,$,0.,150.,1.,0.015,0.015,$,.CONSTANTGRADIENT.);
-#4498=IFCALIGNMENTVERTICALSEGMENT($,$,150.,200.,3.25,0.015,-0.01,-8000.,.PARABOLICARC.);
-#4499=IFCALIGNMENTVERTICALSEGMENT($,$,350.,120.,3.75,-0.01,-0.01,$,.CONSTANTGRADIENT.);
+#4513=IFCALIGNMENTVERTICALSEGMENT($,$,0.,150.,1.,0.015,0.015,$,.CONSTANTGRADIENT.);
+#4514=IFCALIGNMENTVERTICALSEGMENT($,$,150.,200.,3.25,0.015,-0.01,-8000.,.PARABOLICARC.);
+#4515=IFCALIGNMENTVERTICALSEGMENT($,$,350.,120.,3.75,-0.01,-0.01,$,.CONSTANTGRADIENT.);
 ...
-#4544=IFCRELNESTS('3JjwSCh6DUkxUB_Lh1XR6F',$,$,$,#99,(#4532,#4535,#4538,#4541));
-#4561=IFCAXIS2PLACEMENT3D(#4562,$,$);
-#4562=IFCCARTESIANPOINT((50.,-3.,1.75));
+#4560=IFCRELNESTS('0M0EVERq5REuv6MviJvZAr',$,$,$,#99,(#4548,#4551,#4554,#4557));
+#4587=IFCDIRECTION((0.,0.,1.));
+#4588=IFCDIRECTION((1.,0.,0.));
+#4589=IFCAXIS2PLACEMENT3D(#4590,$,$);
+#4590=IFCCARTESIANPOINT((50.,-3.,1.75));
 ```
 
 The drainage channel keeps its own heights, on the plan of the track. A child alignment has the horizontal layout of its parent, so its plan can only be changed there. An alignment left out of the Alignments input of **Modify Project** is deleted, and the objects along it keep their position, with a warning.
 
 **Move Model** moves files with alignments too: the objects along them stay linked.
 
+## 6. Fit a layout to a sketched line
+
+The second part, the [road definition](pathname:///files/getting-started-alignment-road.gh), starts from a line drawn freely rather than designed: here an interpolated curve through four points. Horizontal Layout refuses such a curve, because IFC layouts are lines, arcs and transitions only.
+
+![A sketched curve fitted with a layout, and heights that end at the end of it](/img/getting-started/alignment-6-fit.png)
+
+**Horizontal Layout from Curve** fits lines, circular arcs and transitions to the plan of a curve, within a **Tolerance** (here 5 cm; by default ten times the document tolerance). **Transition** sets the transition type: clothoid by default, or Bloss, cosine, sine or Helmert. **Min Length** is the shortest line or arc it makes. A remark lists the segments it found, here seven clothoids, and **Deviation** gives the largest distance from the curve to the layout. A line designed with lines, arcs and transitions comes back with its own segments; a free sketch, whose curvature changes all along, becomes a chain of transitions. Sharp corners cannot be followed: the component then warns and the Deviation shows by how much the layout misses.
+
+The heights come from **Vertical Layout from Vertices**, as in [Design from vertices](#design-from-vertices): an alignment with only the fitted plan gives its **Length** through **Deconstruct Alignment**, so the last vertical vertex is at the end of the plan.
+
+## 7. Widths, cross slopes and edges
+
+![Width and superelevation events, the edges they give and a footpath at an offset](/img/getting-started/alignment-7-events.png)
+
+A road has a width and a cross slope that change along it. IFC stores them as referents along the alignment:
+
+- **Width Event** makes referents of type WIDTHEVENT with `Pset_Width`: at each **Distance**, the **Width** from the line to the edge on the **Side** (BOTH, LEFT or RIGHT). With the LINEAR **Transition**, the default, the width changes evenly from the event before; with CONST, the width before holds up to the event. Here 3.5 m each side, widening to 4.5 m at 150 m and back to 3.5 m at 300 m.
+- **Superelevation Event** makes referents of type SUPERELEVATIONEVENT with `Pset_Superelevation`: the cross slope as a ratio, positive rising away from the line. Here a 2.5 % fall to both sides, and from 120 m a slope of 3 % into the curve: up on the left, down on the right.
+
+Connect both to the **Referents** input of the alignment. **Road Edges** turns the events into the two edges, as offset alignments: the edge is at the width, at the height that the cross slope gives there. Connect Left and Right to the **Alignments** input of the road alignment.
+
+**Offset Alignment** makes any other line at an offset from an alignment: a kerb, a cable trough, or here a footpath 7 m to the left and 0.15 m up. Give one Lateral and Vertical offset for the whole length, or lists with **Distances** where they change; between them they change evenly. Connect it to the **Alignments** input of the alignment it follows.
+
+In the file, an offset alignment is aggregated to the road and its line is an `IfcOffsetCurveByDistances` on the gradient curve of the road (`#126`), with the lateral (to the left) and vertical offsets at each distance. The width events are referents with their property set:
+
+```
+#126=IFCGRADIENTCURVE((#138,#146,#154,#162),.U.,#18,$);
+...
+#240=IFCREFERENT('3X2Wt6vWbNRQwyDIjXnJmJ',$,'Width 2',$,$,#245,$,.WIDTHEVENT.);
+#242=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(150.),$,$,$,#126);
+...
+#250=IFCPROPERTYSET('0jZxda_CfGruyYutd19eFP',$,'Pset_Width',$,(#251,#252,#253));
+#251=IFCPROPERTYENUMERATEDVALUE('Side',$,(IFCLABEL('BOTH')),$);
+#252=IFCPROPERTYENUMERATEDVALUE('TransitionWidth',$,(IFCLABEL('LINEAR')),$);
+...
+#271=IFCALIGNMENT('0H6Bxt7QnH6uW4Du74Mjm8',$,'Left edge',$,$,#272,#283,$);
+#275=IFCOFFSETCURVEBYDISTANCES(#126,(#276,#277,#278,#279,#280,#281,#282),$);
+#276=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(0.),3.5,-0.08750000000000001,$,#126);
+#277=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(30.),3.7,-0.04162500000000001,$,#126);
+...
+#281=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(150.),4.5,0.135,$,#126);
+#282=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(300.),3.5,0.105,$,#126);
+...
+#296=IFCALIGNMENT('02MQyOAX1Ugw0WkPRSyNRh',$,'Footpath',$,$,#297,#302,$);
+#300=IFCOFFSETCURVEBYDISTANCES(#126,(#301),$);
+#301=IFCPOINTBYDISTANCEEXPRESSION(IFCLENGTHMEASURE(0.),7.,0.15,$,#126);
+...
+#304=IFCRELAGGREGATES('0Sn4e7R89LbOTYX4iCVi3x',$,$,$,#10,(#271,#285,#296));
+```
+
+The left edge starts 3.5 m out and 8.75 cm down (2.5 % of 3.5 m); at 150 m it is 4.5 m out and 13.5 cm up, in the curve. Road Edges adds a point between two events where the edge would otherwise not follow the width and slope within the tolerance, here every 30 m while both change.
+
+## 8. Reference the alignment from the facility
+
+![The road alignment, the Road facility that references it, and the file](/img/getting-started/alignment-8-facility.png)
+
+An alignment belongs to the project: connect it to the **Alignments** input of Project. The facility it runs through, here a **Road**, refers to it with its own **Alignments** input, the last one, shown with the advanced parameters (the arrow at the bottom of the component). The facility part components, **Modify Facility** and **Modify Facility Part** have it too, and Deconstruct Facility and Deconstruct Facility Part give it. In the file this is an `IfcRelReferencedInSpatialStructure`:
+
+```
+#10=IFCALIGNMENT('1loAt7iUrSOxLkf1QW9x5p',$,'Road',$,'Road',#11,#177,.USERDEFINED.);
+...
+#309=IFCROAD('01NdJvxTjM8OsXnYIXIMyc',$,'Road',$,$,#310,$,$,.ELEMENT.,$);
+#313=IFCRELREFERENCEDINSPATIALSTRUCTURE('3ed2oGzRbTQhe4SLqubGr9',$,$,$,(#10),#309);
+```
+
+The alignment must be in the model, or Write IFC reports an error. Referencing is written to IFC4X3 files only.
+
 ## Limits
 
 - Alignments exist in IFC4X3 files only. Converting a model to IFC4 or IFC2X3 leaves them out, with a warning, and objects along them get a fixed position.
+- `IfcOffsetCurveByDistances` is in no IFC implementation level, so fewer applications read offset alignments. IFC does not say how offsets change between their points: IfcHopper changes them evenly and writes a point wherever that is not close enough. Objects placed on an offset alignment are written along the alignment it follows, with the offsets added, so that more applications place them.
+- IfcHopper adds vertical offsets straight up. IFC measures them at right angles to the sloping line, as IfcOpenShell does, which places a point a little along the line on a gradient: 3 mm for an offset of 8.75 cm at 3.5 %.
+- Horizontal Layout from Curve fits the plan only, and cubic transitions and Viennese bends cannot be fitted.

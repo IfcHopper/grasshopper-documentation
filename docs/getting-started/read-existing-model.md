@@ -34,6 +34,11 @@ IfcHopper converts the file units to the Rhino document units. When they differ,
 Element outputs preview their geometry in the default Grasshopper colour. Hide the preview of Find Objects and Deconstruct Object (right-click > **Preview**, darker on the canvas) so that only Custom Preview shows.
 :::
 
+:::tip Colour Preview
+
+To only look at the model in its colours, connect **Find Objects** Elements (or **Deconstruct Model** Project) to **Colour Preview** (Utilities, since 1.0.2) and hide the other previews. It needs no Deconstruct Object and copies no geometry.
+:::
+
 ![The built elements with the colours of the file](/img/getting-started/read-2-geometry-view.png)
 
 Instead of naming the classes to include, you can name the ones to leave out with `!`, e.g. `!IfcOpeningElement` and `!IfcSpace`.

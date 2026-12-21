@@ -19,7 +19,7 @@ Run `_PackageManager` in Rhino 8 or Rhino 9 and search for **ifchopper**. Instal
 
 ## Manual ZIP installation
 
-1. Download the ZIP or matching Yak from the [1.0.2 GitHub release](https://github.com/IfcHopper/grasshopper-code/releases/tag/v1.0.2). To install the Yak, drag it into Rhino and restart. For the ZIP, continue below.
+1. Download the ZIP or matching Yak from the [1.1.0 GitHub release](https://github.com/IfcHopper/grasshopper-code/releases/tag/v1.1.0). To install the Yak, drag it into Rhino and restart. For the ZIP, continue below.
 2. On Windows, unblock the zip before unzipping it: right-click it, choose **Properties** and tick **Unblock**. Otherwise Windows may stop Grasshopper from loading the plugin.
 3. Open Grasshopper and choose **File > Special Folders > Components Folder**. Unzip the zip into that folder. Keep the `IfcHopper/net8.0`, `IfcHopper/net10.0` and `IfcHopper/net48` folders and their dependencies together; Rhino selects the matching framework.
 4. Restart Rhino and open Grasshopper. The components are in the **IfcHopper** tab.

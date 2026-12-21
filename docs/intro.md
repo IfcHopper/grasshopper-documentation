@@ -10,7 +10,7 @@ sidebar_label: Introduction
 **IfcHopper** (formerly IfcHopperShell) is an open-source Grasshopper plugin for Rhino 8 and 9 that creates, reads, updates and deletes (CRUD) data directly in native IFC files. There is no conversion to another format: what you build in Grasshopper is written as IFC, and what you read from an IFC file can be edited and written back, keeping everything else in the file as it was.
 
 :::info[Unreleased]
-This documentation follows development after **1.0.2**.
+This documentation follows development after **1.1.0**.
 :::
 
 ## What you can do
@@ -19,6 +19,7 @@ This documentation follows development after **1.0.2**.
 - **Create** IFC models: projects, sites, buildings and the IFC 4.3 infrastructure facilities (bridges, roads, railways, marine facilities), storeys, facility parts, spaces and any IFC element class, with geometry, types (linked to Rhino blocks), materials, property sets and classifications.
 - **Update** existing files in place: names, types, placements, geometry, colours, properties, materials, classifications. Objects are matched by GlobalId, and what IfcHopper does not touch stays in the file unchanged.
 - **Delete** objects with everything under them.
+- **Lay out alignments** in IFC 4.3: read, create and edit road and railway alignments with their layouts, stations and cant, place objects along them, and draw them in plan, profile and 3D. See [Work with alignments](./getting-started/alignments.md).
 - **Write** IFC4X3_ADD2, IFC4 or IFC2X3, with a warning for everything an older schema cannot hold.
 - **Find** objects by class, name, GlobalId or property values, and summarise a model.
 

@@ -20,11 +20,12 @@ Creates an offset alignment: a line at offsets from another alignment, e.g. the 
 | **Type** (T) | Text | item | Type, e.g. Kerb or Edge. IFC defines no predefined values; it is written as USERDEFINED with the value as object type. |
 | **Distances** (Di) | Number | list | Distances along the parent alignment in document units at which the offsets are given. Between them the offsets change linearly; before the first and after the last they stay the same. Empty: one offset all along. |
 | **Lateral** (La) \* | Number | list | Horizontal offsets from the line of the parent in document units, positive to the left: one per distance, or one for all. |
-| **Vertical** (Ve) | Number | list | Vertical offsets from the line of the parent in document units, positive upwards: one per distance, or one for all. Empty: none. Needs a parent with heights. |
+| **Vertical** (Ve) | Number | list | Vertical offsets from the line of the parent in document units, positive upwards, perpendicular to the line of the parent or straight up (see Perpendicular): one per distance, or one for all. Empty: none. Needs a parent with heights. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets (Pset and Qto components). Sets with the same name: the last one is kept. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
 | **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. The GlobalId of an offset alignment of a file gives it these offsets when connected to the Alignments input of Modify Alignment. |
 | **Referents** (Re) | IFC Referent | list | Stations and other points along it, at distances along the parent. Empty: none. |
+| **Perpendicular** (Pe) | Boolean | item | True (default): vertical offsets are perpendicular to the line of the alignment, tilted back by its gradient, as IFC measures them. False: straight up, e.g. for heights from a cross slope; written to IFC with an OffsetLongitudinal that makes up the difference. The two differ by the offset times the gradient along the line, e.g. 3.5 mm for 10 cm at 3.5 %. No effect without vertical offsets or on a level line. Default: `True`. |
 
 \* Required.
 

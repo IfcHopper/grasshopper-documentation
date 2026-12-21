@@ -26,8 +26,9 @@ Deconstructs a placement along an alignment. The outputs match the inputs of Lin
 | **Alignment** (Al) | IFC Alignment | item | Alignment the placement refers to. |
 | **Distance** (Di) | Number | item | Distance along the horizontal curve in document units. |
 | **Lateral** (La) | Number | item | Horizontal offset in document units, positive to the left. |
-| **Vertical** (Ve) | Number | item | Vertical offset in document units, positive upwards. |
+| **Vertical** (Ve) | Number | item | Vertical offset in document units, positive upwards, perpendicular to the alignment or straight up: see Perpendicular. |
 | **Axes** (Ax) | Plane | item | Orientation relative to the alignment: X is its direction, Y its left and Z up. |
 | **Follow Cant** (FC) | Boolean | item | True when the placement is raised and tilted with the cant. |
 | **Station** (St) | Number | item | Station value at the distance in document units, from the referents of the alignment with a station; the distance when there are none. |
+| **Perpendicular** (Pe) | Boolean | item | True when the vertical offset is perpendicular to the alignment, tilted back by its gradient; false when it is straight up. |
 

@@ -41,4 +41,5 @@ Deconstructs an IFC alignment into its layouts, its line and its referents. Use 
 | **Offset Distances** (OD) | Number | list | Offset alignment: distances along its parent in document units at which its offsets are given. Empty for other alignments. |
 | **Lateral Offsets** (OL) | Number | list | Offset alignment: horizontal offsets from the line of its parent in document units, positive to the left, one per distance. |
 | **Vertical Offsets** (OV) | Number | list | Offset alignment: vertical offsets from the line of its parent in document units, positive upwards, one per distance. |
+| **Offsets Perpendicular** (OP) | Boolean | item | Offset alignment: true when its vertical offsets are perpendicular to the line of its parent, tilted back by its gradient; false when they are straight up. Empty for other alignments. |
 

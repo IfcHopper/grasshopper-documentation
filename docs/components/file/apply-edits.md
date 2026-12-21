@@ -16,7 +16,7 @@ Puts edited objects (from Modify components) back into a model by GlobalId, so t
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
 | **Model** (M) \* | IFC Model | item | IfcHopper model read from a file. |
-| **Edits** (E) \* | Generic Data | list | Edited projects, sites, facilities, parts, storeys, objects, element types or materials (types and materials are written onto the file's, for everything using them). |
+| **Edits** (E) \* | Generic Data | list | Edited projects, alignments, sites, facilities, parts, storeys, objects, element types or materials (types and materials are written onto the file's, for everything using them). |
 
 \* Required.
 

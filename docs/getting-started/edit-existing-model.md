@@ -103,7 +103,7 @@ ENDSEC;
 END-ISO-10303-21;
 ```
 
-The GlobalIds are those of the original file, and `Prop 1`, which did not change, is still entity `#73`. Everything IfcHopper did not touch, including entities it does not model (e.g. alignments or tasks), stays in the file unchanged.
+The GlobalIds are those of the original file, and `Prop 1`, which did not change, is still entity `#73`. Everything IfcHopper did not touch, including entities it does not model (e.g. tasks or grids), stays in the file unchanged.
 
 ## What else you can edit
 

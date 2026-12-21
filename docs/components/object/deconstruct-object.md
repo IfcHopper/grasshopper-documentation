@@ -41,4 +41,5 @@ Deconstructs an IFC element. Use the bottom arrow to show advanced parameters an
 | **Tag** (Tag) | Text | item | Identifier (Tag). |
 | **Attribute Names** (AN) | Text | list | Set attributes of the class beyond the other outputs, e.g. OverallHeight of IfcDoor. |
 | **Attribute Values** (AV) | Generic Data | list | Value of each attribute; lengths, areas and volumes in document units, enumerations as text. |
+| **Linear Placement** (LP) | IFC Placement | item | Placement with its position along an alignment (IfcLinearPlacement); see Deconstruct Linear Placement. Empty for other placements. |
 

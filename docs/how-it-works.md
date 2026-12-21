@@ -81,6 +81,10 @@ An **Element Type** holds geometry, a material and property sets shared by its o
 - **Materials** are single materials, layer sets or constituent sets, with colours and property sets; an object without its own material shows its type's.
 - **Classifications** are references (system, edition, code, name) on objects and types.
 
+## Alignments
+
+In IFC4X3 files, alignments are part of the project, next to the spatial tree, and not elements. Each one has a horizontal, a vertical and a cant layout of segments, and referents for its stations. Objects placed along an alignment keep a link to it (`IfcLinearPlacement`): they move with it when it is edited or moved. IFC4 and IFC2X3 have no alignments; there, objects along one are written at a fixed position. See [Work with alignments](getting-started/alignments).
+
 ## What is not supported yet
 
-The list of IFC 4.3 concepts IfcHopper does not cover yet (e.g. alignments as objects, groups and systems, parametric geometry when writing) and the plan for them are in the [code repository](https://github.com/IfcHopper/grasshopper-code#ifc-43-coverage).
+The list of IFC 4.3 concepts IfcHopper does not cover yet (e.g. groups and systems, parametric geometry when writing) and the plan for them are in the [code repository](https://github.com/IfcHopper/grasshopper-code#ifc-43-coverage).

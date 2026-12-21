@@ -25,6 +25,7 @@ Edits an IFC project. Unconnected inputs keep their value; the GlobalId is kept.
 | **Georeference** (Geo) | IFC Georeference | item | Map conversion. Unconnected: unchanged. Connected but empty: removes georeferencing. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets put in place of the sets with the same name, or added; a set without properties deletes the set with its name. Unconnected: unchanged. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references put in place of the references in the same system, or added; a reference without a code removes the references of its system. Unconnected: unchanged. |
+| **Alignments** (Al) | IFC Alignment | list | Alignments. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. Include the alignments of the file that stay, and flatten the input so that all are in one list. Objects along a deleted alignment keep their position. |
 
 \* Required.
 

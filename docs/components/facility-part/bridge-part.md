@@ -24,8 +24,9 @@ Creates an IFC bridge part (IfcBridgePart). Use the bottom arrow to show advance
 | **Elements** (E) | IFC Element | list | Objects contained in the part. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets (Pset and Qto components). Sets with the same name: the last one is kept. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
-| **Placement** (Pl) | IFC Placement | item | World placement plane. Empty: the placement of the parent. |
+| **Placement** (Pl) | IFC Placement | item | World placement plane, or a Linear Placement along an alignment. Empty: the placement of the parent. |
 | **GlobalId** (Id) | Text | item | IFC GlobalId (22 characters) or GUID. Empty: a stable id derived from this component and the solve iteration index, so writing again keeps the same ids. |
+| **Alignments** (Als) | IFC Alignment | list | Alignments that run through the part, e.g. the tracks of a railway, referenced by it (IfcRelReferencedInSpatialStructure). An alignment belongs to the project: connect it to the Alignments input of Project or Modify Project too. Written to IFC4X3 files only. |
 
 ## Outputs
 

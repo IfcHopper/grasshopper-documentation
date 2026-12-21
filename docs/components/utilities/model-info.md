@@ -15,7 +15,7 @@ Overview of a model or of the objects below an object: schema and units, the num
 
 | Name | Type | Access | Description |
 | --- | --- | --- | --- |
-| **Model** (M) \* | Generic Data | item | IfcHopper model, or a project, site, facility, part, storey, space or object to search below. |
+| **Model** (M) \* | Generic Data | item | IfcHopper model, or a project, site, facility, part, storey, space, object or alignment to search below. |
 | **List Elements** (LE) | Boolean | item | True: the tree lists every element (with parts and openings); false: their number per class. Default: `False`. |
 
 \* Required.

@@ -5,7 +5,8 @@ The website is live at
 https://ifchopper.github.io/grasshopper-documentation/
 
 - `docs/` contains Unreleased development documentation at `/next`, hidden from the version dropdown and marked `noindex`.
-- `versioned_docs/version-1.0/` is the 1.0 documentation served at the site root. Corrections to 1.0 go here and in `docs/`.
+- `versioned_docs/version-1.1/` is the 1.1 documentation served at the site root. Corrections to 1.1 go here and in `docs/`.
+- `versioned_docs/version-1.0/` is the frozen 1.0 documentation, in the version menu.
 - `versioned_docs/version-1.0.0-rc.1/` is the frozen rc.1 documentation.
 - `versioned_docs/version-1.0.0-beta.5/` is the frozen beta.5 documentation.
 - `versioned_docs/version-1.0.0-beta.4/` is the frozen beta.4 documentation.

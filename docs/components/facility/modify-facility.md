@@ -25,7 +25,8 @@ Edits any IFC facility. Unconnected inputs keep their value; the GlobalId is kep
 | **Elements** (E) | IFC Element | list | Objects contained directly in the facility. Connected: replaces the list, including clearing it when empty; objects left out are deleted on write. Unconnected: unchanged. An empty or invalid item is an error and nothing is replaced. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets put in place of the sets with the same name, or added; a set without properties deletes the set with its name. Unconnected: unchanged. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references put in place of the references in the same system, or added; a reference without a code removes the references of its system. Unconnected: unchanged. |
-| **Placement** (Pl) | IFC Placement | item | New world placement plane. Unconnected or connected but empty: unchanged. |
+| **Placement** (Pl) | IFC Placement | item | New world placement plane, or a Linear Placement along an alignment. Unconnected or connected but empty: unchanged. |
+| **Alignments** (Als) | IFC Alignment | list | Alignments that run through the facility, e.g. the tracks of a railway, referenced by it (IfcRelReferencedInSpatialStructure). An alignment belongs to the project: connect it to the Alignments input of Project or Modify Project too. Written to IFC4X3 files only. Connected: replaces the references, including clearing them when empty; the alignments themselves stay in the project. Unconnected: unchanged. |
 
 \* Required.
 

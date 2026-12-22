@@ -33,11 +33,3 @@ If you installed from the ZIP, close Rhino and replace the folder with the one o
 :::warning[Breaking change]
 IfcHopper 1.0 is not compatible with IfcHopperShell 0.1. Definitions made with 0.1 do not work with 1.0 and have to be rebuilt with the 1.0 components.
 :::
-
-## Migrating from beta.2
-
-Find Objects Name now uses regular expressions: replace `*wall*` with `wall` and `South*` with `^South`. Escape literal regex punctuation. Classes supports exclusions such as `!IfcWall`.
-
-IFC colours now require native Custom Preview: connect object geometry and an IFC material, a Colour output or Class Colours. Default preview uses standard Grasshopper shading. See samples 08 and 17.
-
-Compact inputs and Deconstruct outputs have overall arrows and individual plus/minus controls. The top arrow also hides unused rows revealed with plus. Connected parameters and inputs with persistent values stay visible; hiding an unused input or output resets flatten/graft, reverse and simplify settings. Undo restores the rows and their controls, and saved choices survive reopening.

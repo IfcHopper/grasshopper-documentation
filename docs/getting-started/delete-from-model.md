@@ -35,7 +35,7 @@ Here is the [original](create-new-model#9-quantity-set) with the deleted lines m
  ISO-10303-21;
  HEADER;
  FILE_DESCRIPTION ((''), '2;1');
- FILE_NAME ('Getting started.ifc', '2026-12-07T10:22:08', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+ FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:30', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
  FILE_SCHEMA (('IFC4X3_ADD2'));
  ENDSEC;
  DATA;
@@ -62,41 +62,63 @@ Here is the [original](create-new-model#9-quantity-set) with the deleted lines m
  #21=IFCLOCALPLACEMENT(#17,#22);
  #22=IFCAXIS2PLACEMENT3D(#23,$,$);
  #23=IFCCARTESIANPOINT((0.,0.,0.));
--#24=IFCBUILDINGELEMENTPROXY('255RADWpPT$g1gbFu_KFGZ',$,'Hopper Object',$,$,#25,#71,$,$);
+-#24=IFCBUILDINGELEMENTPROXY('1xkFwVY$LKRQaBUtMuDSzc',$,'Hopper Object',$,$,#25,#171,$,$);
 -#25=IFCLOCALPLACEMENT(#21,#26);
 -#26=IFCAXIS2PLACEMENT3D(#27,$,$);
 -#27=IFCCARTESIANPOINT((0.,0.,0.));
--#28=IFCCARTESIANPOINTLIST3D(((1.,1.,1.),(1.,1.,0.),[...],(-1.,-1.,-1.)),$);
--#29=IFCPOLYGONALFACESET(#28,.T.,(#30,#31,[...],#65),$);
--#30=IFCINDEXEDPOLYGONALFACE((2,3,10));
+-#28=IFCVERTEXPOINT(#29);
+-#29=IFCCARTESIANPOINT((1.,1.,-1.));
 -[...]
--#65=IFCINDEXEDPOLYGONALFACE((6,4,11));
--#66=IFCSTYLEDITEM(#29,(#69),$);
--#67=IFCSURFACESTYLESHADING(#68,$);
--#68=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
--#69=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#67));
--#70=IFCSHAPEREPRESENTATION(#10,'Body','Tessellation',(#29));
--#71=IFCPRODUCTDEFINITIONSHAPE($,$,(#70));
--#72=IFCPROPERTYSET('0nOTTILMTNvgrodYlSzw0Q',$,'Hopper Pset',$,(#73,#74));
--#73=IFCPROPERTYSINGLEVALUE('Prop 1',$,IFCLABEL('Hello'),$);
--#74=IFCPROPERTYSINGLEVALUE('Prop 2',$,IFCLABEL('Hopper'),$);
--#75=IFCRELDEFINESBYPROPERTIES('00bcaDAHHHiOAxVvrIM14g',$,$,$,(#24),#72);
--#76=IFCELEMENTQUANTITY('1KP9a$pv1HJAVFUJv_XhFh',$,'Hopper Qto',$,$,(#77));
--#77=IFCQUANTITYAREA('Surface',$,$,24.,$);
--#78=IFCRELDEFINESBYPROPERTIES('3SDzSmRLbUbfBMsIhNoHz8',$,$,$,(#24),#76);
--#79=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
- #80=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#81,$,$,.ELEMENT.,3.);
- #81=IFCLOCALPLACEMENT(#17,#82);
- #82=IFCAXIS2PLACEMENT3D(#83,$,$);
- #83=IFCCARTESIANPOINT((0.,0.,3.));
- #84=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#80));
- #85=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
- #86=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
+-#44=IFCEDGECURVE(#28,#30,#45,.T.);
+-#45=IFCPOLYLINE((#46,#47));
+-#46=IFCCARTESIANPOINT((1.,1.,-1.));
+-#47=IFCCARTESIANPOINT((-1.,1.,-1.));
+-[...]
+-#92=IFCADVANCEDFACE((#103),#97,.T.);
+-#93=IFCAXIS2PLACEMENT3D(#94,#95,#96);
+-#94=IFCCARTESIANPOINT((0.,1.,0.));
+-#95=IFCDIRECTION((0.,1.,-0.));
+-#96=IFCDIRECTION((-1.,0.,0.));
+-#97=IFCPLANE(#93);
+-#98=IFCEDGELOOP((#99,#100,#101,#102));
+-#99=IFCORIENTEDEDGE(*,*,#44,.T.);
+-#100=IFCORIENTEDEDGE(*,*,#48,.T.);
+-#101=IFCORIENTEDEDGE(*,*,#52,.F.);
+-#102=IFCORIENTEDEDGE(*,*,#56,.F.);
+-#103=IFCFACEOUTERBOUND(#98,.T.);
+-[...]
+-#160=IFCADVANCEDBREP(#161);
+-#161=IFCCLOSEDSHELL((#92,#104,#116,#128,#140,#150));
+-#162=IFCSTYLEDITEM(#160,(#165),$);
+-#163=IFCSURFACESTYLESHADING(#164,$);
+-#164=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
+-#165=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#163));
+-#166=IFCSHAPEREPRESENTATION(#10,'Body','AdvancedBrep',(#160));
+-#167=IFCBOUNDINGBOX(#168,2.,2.,2.);
+-#168=IFCCARTESIANPOINT((-1.,-1.,-1.));
+-#169=IFCSHAPEREPRESENTATION(#170,'Box','BoundingBox',(#167));
+ #170=IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Box','Model',*,*,*,*,#7,$,.MODEL_VIEW.,$);
+-#171=IFCPRODUCTDEFINITIONSHAPE($,$,(#166,#169));
+-#172=IFCPROPERTYSET('30yGdy8U9U$Q8xc9uyYjjM',$,'Hopper Pset',$,(#173,#174));
+-#173=IFCPROPERTYSINGLEVALUE('Prop 1',$,IFCLABEL('Hello'),$);
+-#174=IFCPROPERTYSINGLEVALUE('Prop 2',$,IFCLABEL('Hopper'),$);
+-#175=IFCRELDEFINESBYPROPERTIES('06GqvoF$jNPOmcgMLSwuhM',$,$,$,(#24),#172);
+-#176=IFCELEMENTQUANTITY('2yY6y87SXVXf1Cfm42VhM4',$,'Hopper Qto',$,$,(#177));
+-#177=IFCQUANTITYAREA('Surface',$,$,24.,$);
+-#178=IFCRELDEFINESBYPROPERTIES('3LLAuEtVDL2P6FvGrHiulk',$,$,$,(#24),#176);
+-#179=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
+ #180=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#181,$,$,.ELEMENT.,3.);
+ #181=IFCLOCALPLACEMENT(#17,#182);
+ #182=IFCAXIS2PLACEMENT3D(#183,$,$);
+ #183=IFCCARTESIANPOINT((0.,0.,3.));
+ #184=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#180));
+ #185=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
+ #186=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
  ENDSEC;
  END-ISO-10303-21;
 ```
 
-Everything the object used goes with it, including its colour, which nothing else used. The containment relationship goes too: the object was the only element it held.
+Everything the object used goes with it: its Brep down to the last point, its Box, and its colour, which nothing else used. The containment relationship goes too: the object was the only element it held. The `Box` subcontext stays: like `Body` and `Axis`, it belongs to the project's context.
 
 ## What is deleted and what is kept
 

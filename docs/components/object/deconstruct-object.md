@@ -28,8 +28,8 @@ Deconstructs an IFC element. Use the bottom arrow to show advanced parameters an
 | **GlobalId** (Id) | Text | item | IFC GlobalId. Empty for objects not yet written. |
 | **Class** (C) | Text | item | IFC class, e.g. IfcWall. |
 | **Type** (T) | Text | item | Predefined type, or the object type when user defined. |
-| **Geometry** (G) | Mesh | list | Body geometry as colour-free meshes in world coordinates, with the openings subtracted (the body stored in the file is uncut); a mesh the openings remove entirely is left out. Read solids are faceted. Use Custom Preview with Colour or Material for explicit styling. |
-| **Colour** (Col) | Colour | list | Surface colour of each mesh: its own style (IfcStyledItem), else the colour of the element's material; empty when neither is styled. Alpha holds the transparency. |
+| **Geometry** (G) | Geometry | list | Body items in world coordinates: IfcHopper solids (e.g. extrusions) as solids, meshes as colour-free meshes. Where openings reach an item, it is a cut body: an IfcHopper solid that previews and casts as the item minus the openings (the file stores it uncut); Deconstruct Solid gives the uncut item and the cutting solids. Connected to a Geometry input, a cut body is written as a boolean difference, so its cuts belong to the body, not to openings. |
+| **Colour** (Col) | Colour | list | Surface colour of each item: its own style (IfcStyledItem), else the colour of the element's material; empty when neither is styled. Alpha holds the transparency. |
 | **Parts** (P) | IFC Element | list | Elements this object is made of (IfcRelAggregates). |
 | **Openings** (Op) | IFC Element | list | Openings and recesses voiding the element (IfcRelVoidsElement); deconstruct them as objects. |
 | **Fills** (Fi) | IFC Element | list | For an opening: the elements filling it, e.g. doors and windows (IfcRelFillsElement). |
@@ -42,4 +42,6 @@ Deconstructs an IFC element. Use the bottom arrow to show advanced parameters an
 | **Attribute Names** (AN) | Text | list | Set attributes of the class beyond the other outputs, e.g. OverallHeight of IfcDoor. |
 | **Attribute Values** (AV) | Generic Data | list | Value of each attribute; lengths, areas and volumes in document units, enumerations as text. |
 | **Linear Placement** (LP) | IFC Placement | item | Placement with its position along an alignment (IfcLinearPlacement); see Deconstruct Linear Placement. Empty for other placements. |
+| **Axis** (Ax) | Curve | list | Curves along the object (IFC Axis representation), in world coordinates and document units. |
+| **Footprint** (FP) | Curve | list | Planar curves outlining the object seen from above (IFC FootPrint representation), in world coordinates and document units. |
 

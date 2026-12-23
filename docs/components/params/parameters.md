@@ -29,3 +29,6 @@ Parameters of the Params panel. They hold IfcHopper objects, e.g. to collect the
 | ![Alignment](/img/components/param-alignment.png) | **Alignment** (Al) | IfcHopper alignment. |
 | ![Alignment Layout](/img/components/param-alignment-layout.png) | **Alignment Layout** (La) | Horizontal, vertical or cant layout of an alignment. |
 | ![Referent](/img/components/param-referent.png) | **Referent** (Re) | IfcHopper referent: a point along an alignment. |
+| ![Half Space](/img/components/param-half-space.png) | **Half Space** (H) | IfcHopper half space (IfcHalfSpaceSolid): the side of a plane that Clip cuts away, previewed as a square of the plane with an arrow into it. Can be internalised. |
+| ![Profile](/img/components/param-profile.png) | **Profile** (Pf) | IfcHopper profile (IfcProfileDef): the cross section of swept solids, previewed in the world XY plane. Can be internalised. |
+| ![Solid](/img/components/param-solid.png) | **Solid** (S) | IfcHopper solid (e.g. IfcExtrudedAreaSolid, IfcRevolvedAreaSolid), previewed as its Brep. Casts to a Brep. Can be internalised. |

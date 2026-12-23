@@ -62,14 +62,20 @@ Not supported in place: changing units or contexts, changing an object's class, 
 
 - IFC 4.3 facilities and facility parts become `IfcBuilding` and `IfcBuildingStorey` in IFC4 and IFC2X3, with the original class in ObjectType;
 - element classes the schema lacks become `IfcBuildingElementProxy`;
-- IFC2X3 gets faceted Breps for meshes, the georeference as property sets, and no material descriptions or categories.
+- IFC2X3 gets faceted Breps for meshes, the georeference as property sets, and no material descriptions or categories; solids it lacks (tapered solids, advanced Breps, fixed reference sweeps) are written as the nearest equivalent or faceted.
 
 ## Geometry
 
-- **Written** as meshes (`IfcPolygonalFaceSet` in the Body representation); Breps, extrusions, surfaces and SubDs are faceted.
-- **Read** from face sets, faceted Breps, surface models, extrusions of most profiles, half space clippings, mapped items and sectioned solids along alignments. Other kinds are reported as skipped.
-- Each mesh can have a **colour** (with transparency); meshes without one show the colour of the element's material.
-- Openings are subtracted from their host for preview, bake and Deconstruct Object; the file keeps the body uncut, as IFC does.
+The body of an object is a list of items: meshes, IfcHopper solids and Breps, which can be mixed.
+
+- **Solids** come from the components of the **Geometry** panel. A Profile (any IFC profile type, or your own curves) is extruded, revolved or swept along a curve or an alignment. Swept disks, CSG primitives (block, pyramid, cone, cylinder, sphere), booleans and half-space clippings complete the set. Each component gives the IfcHopper Solid, written as the IFC solid, and its Rhino Brep for everything else. Lengths are in document units.
+- **Breps**, extrusions and surfaces from Rhino are written as advanced Breps (`IfcAdvancedBrep`; open ones as surface models). Meshes are written as `IfcPolygonalFaceSet`; SubDs are faceted.
+- **Read** back as they were written: solids with their profile and values, advanced Breps as Rhino Breps, face sets and faceted Breps as meshes. Deconstruct Solid gives the values of any solid. What cannot be read is reported as skipped.
+- **Axis and Footprint** curves on Object are written as the Axis and FootPrint representations, and every object with a body gets a bounding **Box**.
+- **Meshes Only** on Write IFC writes every body faceted, for viewers that read solids badly.
+- Each item can have a **colour** (with transparency); items without one show the colour of the element's material.
+- Openings are subtracted from their host for preview, bake and Deconstruct Object, which gives the cut body; the file keeps the body uncut, as IFC does.
+- Definitions saved with 1.1 keep their Object, Opening, Element Type and Deconstruct components, which still facet everything into meshes. Grasshopper's **Upgrade Components...** replaces them with the 1.2 versions.
 
 ## Types and blocks
 
@@ -87,4 +93,4 @@ In IFC4X3 files, alignments are part of the project, next to the spatial tree, a
 
 ## What is not supported yet
 
-The list of IFC 4.3 concepts IfcHopper does not cover yet (e.g. groups and systems, parametric geometry when writing) and the plan for them are in the [code repository](https://github.com/IfcHopper/grasshopper-code#ifc-43-coverage).
+The list of IFC 4.3 concepts IfcHopper does not cover yet (e.g. groups and systems, presentation layers) and the plan for them are in the [code repository](https://github.com/IfcHopper/grasshopper-code#ifc-43-coverage).

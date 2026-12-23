@@ -19,7 +19,7 @@ Creates an IFC element (any instantiable IfcElement subclass, e.g. IfcWall). Con
 | **Name** (N) | Text | item | Object name. Default: `Hopper Object`. |
 | **Description** (D) | Text | item | Object description. |
 | **Type** (T) | Text | item | Predefined type of the class (e.g. SOLIDWALL for IfcWall). Other values are written as USERDEFINED with the value as object type. |
-| **Geometry** (G) | Geometry | list | Body geometry in world coordinates. Meshes are kept; Breps, extrusions, surfaces and SubDs are faceted; block instances are exploded. |
+| **Geometry** (G) | Geometry | list | Body geometry in world coordinates: IfcHopper solids (e.g. from Extrusion) are written as solids, meshes as meshes; Breps, extrusions and surfaces as advanced Breps (faceted in IFC2X3); SubDs are faceted; block instances are exploded. |
 | **Colour** (Col) | Colour | item | Surface colour data of the geometry (IfcStyledItem); alpha sets transparency. Stored for IFC export/bake; use Custom Preview to display colours explicitly. |
 | **Parts** (P) | IFC Element | list | Elements this object is made of (IfcRelAggregates), e.g. the members of an IfcElementAssembly. |
 | **Openings** (Op) | IFC Element | list | Openings and recesses voiding the object (Opening component, IfcRelVoidsElement). Its geometry stays uncut in the file. |
@@ -32,6 +32,8 @@ Creates an IFC element (any instantiable IfcElement subclass, e.g. IfcWall). Con
 | **Tag** (Tag) | Text | item | Identifier, e.g. a mark or the id of the authoring tool (Tag). |
 | **Attribute Names** (AN) | Text | list | Attributes of the class beyond those of the other inputs, e.g. OverallHeight and OperationType of IfcDoor; an error lists those of the class. |
 | **Attribute Values** (AV) | Generic Data | list | One value per attribute name: text, numbers (lengths, areas and volumes in document units), booleans or enumeration values. |
+| **Axis** (Ax) | Curve | list | Curves along the object (IFC Axis representation), in world coordinates and document units. Written as 2D curves when they lie in the XY plane of the placement, else as 3D curves. |
+| **Footprint** (FP) | Curve | list | Planar curves outlining the object seen from above (IFC FootPrint representation), in world coordinates and document units. They must lie in the XY plane of the placement. |
 
 ## Outputs
 

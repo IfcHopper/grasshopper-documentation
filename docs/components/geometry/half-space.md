@@ -9,7 +9,7 @@ sidebar_label: Half Space
 ![Half Space](/img/components/half-space.png) 
 **Half Space** (HSpace) · IfcHopper > Geometry
 
-The space on one side of a plane, for Clip: plain (IfcHalfSpaceSolid), with an enclosing box (IfcBoxedHalfSpace), or limited to a closed polyline (IfcPolygonalBoundedHalfSpace).
+The space on one side of a plane, for Clip: plain (IfcHalfSpaceSolid), with an enclosing box (IfcBoxedHalfSpace), or limited to a closed planar curve (IfcPolygonalBoundedHalfSpace).
 
 ## Inputs
 
@@ -17,7 +17,7 @@ The space on one side of a plane, for Clip: plain (IfcHalfSpaceSolid), with an e
 | --- | --- | --- | --- |
 | **Plane** (P) | Plane | item | The plane bounding the half space. The half space is the side its Z axis points into (what Clip cuts away). Default: `World XY`. |
 | **Flip** (F) | Boolean | item | True takes the other side of the plane: the side its Z axis points away from (IFC's AgreementFlag true). False by default. Default: `False`. |
-| **Boundary** (B) | Curve | item | Optional closed planar polyline: the half space is limited to the prism of this polyline, extended without end square to its plane (IfcPolygonalBoundedHalfSpace). Its plane must not be square to Plane. |
+| **Boundary** (B) | Curve | item | Optional closed planar curve: the half space is limited to the prism of this curve, extended without end square to its plane (IfcPolygonalBoundedHalfSpace). Lines and arcs are kept exact; its plane must not be square to Plane. |
 | **Box** (Bx) | Box | item | Optional box enclosing the result of the clipping, in world coordinates (IfcBoxedHalfSpace); its world-aligned bounding box is written. It helps viewers' computation and does not change the result. |
 
 ## Outputs

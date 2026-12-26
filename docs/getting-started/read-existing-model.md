@@ -53,7 +53,7 @@ Change **Classes** to `IfcWall`. Subclasses count too, so the 934 walls found in
 
 ![The walls only](/img/getting-started/read-3-walls-view.png)
 
-Element parameters also bake their geometry: one mesh per element (or one block instance per element of a type), named after the element, with its IFC class and GlobalId as user text.
+Element parameters also bake their geometry: a Brep for each solid and one mesh of the other geometry, grouped per element (or one block instance per element of a type), named after the element, with its IFC class and GlobalId as user text. **Bake as meshes** in the parameter menu bakes one mesh per element instead.
 
 ## 4. Walk the spatial tree
 

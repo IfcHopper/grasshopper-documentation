@@ -19,7 +19,7 @@ Creates an IFC element type (e.g. IfcWallType), shared by the objects placing it
 | **Name** (N) | Text | item | Type name. Empty: the name of the block, else Hopper Type (with a warning). |
 | **Description** (D) | Text | item | Type description. |
 | **Type** (T) | Text | item | Predefined type of the class (e.g. SOLIDWALL for IfcWallType). Other values are written as USERDEFINED with the value as element type. |
-| **Geometry** (G) | Generic Data | list | Body geometry in type coordinates, written as a representation map: meshes, Breps, extrusions, surfaces and SubDs (faceted), or a block definition or instance (the objects of its definition; nested blocks are flattened). |
+| **Geometry** (G) | Generic Data | list | Body geometry in type coordinates, written as a representation map: IfcHopper solids (as solids), meshes, Breps, extrusions and surfaces (as advanced Breps; faceted in IFC2X3), SubDs (faceted), or a block definition or instance (the objects of its definition; nested blocks are flattened). |
 | **Colour** (Col) | Colour | item | Surface colour of the geometry (IfcStyledItem); alpha sets the transparency. Empty: block objects keep their object colours. |
 | **Material** (Mat) | IFC Material | item | Material of the type (IfcRelAssociatesMaterial), shown by its objects without one of their own. |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets (Pset and Qto components). Sets with the same name: the last one is kept. |

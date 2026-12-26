@@ -9,7 +9,7 @@ sidebar_label: Vertical Layout from Vertices
 ![Vertical Layout from Vertices](/img/components/vertical-layout-from-vertices.png) 
 **Vertical Layout from Vertices** (VLayoutV) · IfcHopper > Alignment
 
-Heights of an alignment (IfcAlignmentVertical) from the gradients between vertices, given by station and height, and a parabolic or circular vertical curve of the given radius at each vertex. The layout starts at the first vertex and ends at the last; the vertices themselves are not stored in IFC.
+Heights of an alignment (IfcAlignmentVertical) from the gradients between vertices, given by station and height, and a vertical curve at each vertex: a circular arc of the given radius, or a parabola of the given lengths in and out (or radius). Unequal lengths give an unsymmetrical curve, two parabolas. The layout starts at the first vertex and ends at the last; the vertices themselves are not stored in IFC.
 
 ## Inputs
 
@@ -17,9 +17,11 @@ Heights of an alignment (IfcAlignmentVertical) from the gradients between vertic
 | --- | --- | --- | --- |
 | **Stations** (St) \* | Number | list | Station of each vertex, where two gradients meet, in document units, increasing. At least two. |
 | **Heights** (H) \* | Number | list | Height of each vertex in document units. |
-| **Radii** (R) | Number | list | Radius of the vertical curve at each vertex between the first and the last, in document units; of a parabola, at its vertex. The side follows from the gradients. 0 or empty: no curve, the gradient changes abruptly. |
+| **Radii** (R) | Number | list | Radius of the vertical curve at each vertex between the first and the last, in document units: of a circular arc; a parabola is usually set out by Length In and Length Out instead (or by this radius, at its vertex: a symmetrical parabola). The side follows from the gradients. 0 or empty, with no lengths: no curve, the gradient changes abruptly. |
 | **Types** (T) | Text | list | Type of the vertical curves: PARABOLICARC, CIRCULARARC. One item for all vertices, or one per vertex. Empty: PARABOLICARC. |
 | **Start Station** (SS) | Number | item | Station at the start of the horizontal layout, in document units, as given to the Alignment; a vertex is at distance Station - Start Station along it. Stations with jumps are not supported here. Empty: 0, stations are distances. |
+| **Length In** (LI) | Number | list | Length of the parabolic curve at each vertex between the first and the last from its start to the vertex, measured horizontally (along the horizontal layout), in document units; instead of its radius. 0 or empty item: use the radius. |
+| **Length Out** (LO) | Number | list | Length of the parabolic curve at each vertex from the vertex to its end, measured horizontally, in document units. Different from Length In: an unsymmetrical curve, two parabolas meeting at the vertex station. Empty, or an empty or 0 item: the same as Length In. |
 
 \* Required.
 

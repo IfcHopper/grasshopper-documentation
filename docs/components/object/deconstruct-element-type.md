@@ -28,8 +28,8 @@ Deconstructs an IFC element type. Its geometry is in type coordinates, like a bl
 | **GlobalId** (Id) | Text | item | IFC GlobalId. Empty for objects not yet written. |
 | **Class** (C) | Text | item | IFC class, e.g. IfcWallType. |
 | **Type** (T) | Text | item | Predefined type, or the element type when user defined. |
-| **Geometry** (G) | Mesh | list | Body geometry of the representation maps as colour-free meshes in type coordinates. Read solids are faceted. Use Custom Preview with Colour or Material for explicit styling. |
-| **Colour** (Col) | Colour | list | Surface colour of each mesh: its own style (IfcStyledItem), else the colour of the type's material; empty when neither is styled. Alpha holds the transparency. |
+| **Geometry** (G) | Geometry | list | Body items of the representation maps in type coordinates: IfcHopper solids as solids, meshes as colour-free meshes. |
+| **Colour** (Col) | Colour | list | Surface colour of each item: its own style (IfcStyledItem), else the colour of the type's material; empty when neither is styled. Alpha holds the transparency. |
 | **Material** (Mat) | IFC Material | item | Material of the type (IfcRelAssociatesMaterial). |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets. Sets of the type are included unless the object has its own set with the same name (From Type on Deconstruct Pset and Deconstruct Qto). |
 | **Classifications** (Cl) | IFC Classification | list | Classification references. References of the type are included unless the object has its own in the same system (From Type on Deconstruct Classification). |

@@ -19,7 +19,7 @@ Each component outputs an IfcHopper object that you connect to the component abo
 The guide adds the components from right to left, starting from the file. Inputs you leave empty take defaults: names (`Hopper Project`, `Hopper Site`…), placements (the parent's), units (the Rhino document's) and GlobalIds. The screenshots use a Rhino document in metres.
 
 :::note
-Each step shows the whole file written at that step, with the new lines highlighted and the mesh shortened with `[...]`. The `#` step numbers are given again at each write, so they move as you add things. GlobalIds are derived from the component and the data, so writing again keeps the same ids; yours differ from the ones shown here.
+Each step shows the whole file written at that step, with the new lines highlighted and the geometry shortened with `[...]`. The `#` step numbers are given again at each write, so they move as you add things. GlobalIds are derived from the component and the data, so writing again keeps the same ids; yours differ from the ones shown here.
 :::
 
 ## 1. Project, model and file
@@ -34,7 +34,7 @@ The file holds the project, its units (from the Rhino document) and a 3D `Model`
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:29', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -63,7 +63,7 @@ The site is placed in the project with an `IfcRelAggregates` relationship.
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:29', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -101,7 +101,7 @@ A project always has a 3D `Model` context, so you only need a **Context** compon
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:29', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -139,7 +139,7 @@ Connect a **Building** to the **Facilities** input of the site. Roads, bridges, 
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:29', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -182,7 +182,7 @@ Both storeys are aggregated by the building in one relationship.
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:29', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -230,13 +230,15 @@ Make some geometry (here a **Center Box**) and connect it to the **Geometry** in
 
 ![Object in the first storey](/img/getting-started/create-6-object.png)
 
-**Class** is `IfcBuildingElementProxy` when empty. Set any instantiable IFC element class, e.g. `IfcWall` or `IfcSlab`, and its predefined **Type**, e.g. `SOLIDWALL`; an error lists what is wrong when they do not exist. Geometry is written as meshes: Breps, extrusions, surfaces and SubDs are faceted.
+**Class** is `IfcBuildingElementProxy` when empty. Set any instantiable IFC element class, e.g. `IfcWall` or `IfcSlab`, and its predefined **Type**, e.g. `SOLIDWALL`; an error lists what is wrong when they do not exist. Meshes are written as meshes and Breps, extrusions and surfaces as advanced Breps; SubDs are faceted. For IFC solids such as extrusions, use the components of the Geometry panel.
+
+The box is an `IfcAdvancedBrep`: a closed shell of six faces on planes, each bounded by a loop of edges between vertices (one of each is shown). A second representation, `Box`, gives its bounding box (`IfcBoundingBox`, in a `Box` subcontext added for it), for software that needs only the extent.
 
 ```
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:30', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -264,26 +266,48 @@ DATA;
 #22=IFCAXIS2PLACEMENT3D(#23,$,$);
 #23=IFCCARTESIANPOINT((0.,0.,0.));
 // highlight-start
-#24=IFCBUILDINGELEMENTPROXY('255RADWpPT$g1gbFu_KFGZ',$,'Hopper Object',$,$,#25,#67,$,$);
+#24=IFCBUILDINGELEMENTPROXY('1xkFwVY$LKRQaBUtMuDSzc',$,'Hopper Object',$,$,#25,#167,$,$);
 #25=IFCLOCALPLACEMENT(#21,#26);
 #26=IFCAXIS2PLACEMENT3D(#27,$,$);
 #27=IFCCARTESIANPOINT((0.,0.,0.));
-#28=IFCCARTESIANPOINTLIST3D(((1.,1.,1.),(1.,1.,0.),[...],(-1.,-1.,-1.)),$);
-#29=IFCPOLYGONALFACESET(#28,.T.,(#30,#31,[...],#65),$);
-#30=IFCINDEXEDPOLYGONALFACE((2,3,10));
+#28=IFCVERTEXPOINT(#29);
+#29=IFCCARTESIANPOINT((1.,1.,-1.));
 [...]
-#65=IFCINDEXEDPOLYGONALFACE((6,4,11));
-#66=IFCSHAPEREPRESENTATION(#10,'Body','Tessellation',(#29));
-#67=IFCPRODUCTDEFINITIONSHAPE($,$,(#66));
-#68=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
+#44=IFCEDGECURVE(#28,#30,#45,.T.);
+#45=IFCPOLYLINE((#46,#47));
+#46=IFCCARTESIANPOINT((1.,1.,-1.));
+#47=IFCCARTESIANPOINT((-1.,1.,-1.));
+[...]
+#92=IFCADVANCEDFACE((#103),#97,.T.);
+#93=IFCAXIS2PLACEMENT3D(#94,#95,#96);
+#94=IFCCARTESIANPOINT((0.,1.,0.));
+#95=IFCDIRECTION((0.,1.,-0.));
+#96=IFCDIRECTION((-1.,0.,0.));
+#97=IFCPLANE(#93);
+#98=IFCEDGELOOP((#99,#100,#101,#102));
+#99=IFCORIENTEDEDGE(*,*,#44,.T.);
+#100=IFCORIENTEDEDGE(*,*,#48,.T.);
+#101=IFCORIENTEDEDGE(*,*,#52,.F.);
+#102=IFCORIENTEDEDGE(*,*,#56,.F.);
+#103=IFCFACEOUTERBOUND(#98,.T.);
+[...]
+#160=IFCADVANCEDBREP(#161);
+#161=IFCCLOSEDSHELL((#92,#104,#116,#128,#140,#150));
+#162=IFCSHAPEREPRESENTATION(#10,'Body','AdvancedBrep',(#160));
+#163=IFCBOUNDINGBOX(#164,2.,2.,2.);
+#164=IFCCARTESIANPOINT((-1.,-1.,-1.));
+#165=IFCSHAPEREPRESENTATION(#166,'Box','BoundingBox',(#163));
+#166=IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Box','Model',*,*,*,*,#7,$,.MODEL_VIEW.,$);
+#167=IFCPRODUCTDEFINITIONSHAPE($,$,(#162,#165));
+#168=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
 // highlight-end
-#69=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#70,$,$,.ELEMENT.,3.);
-#70=IFCLOCALPLACEMENT(#17,#71);
-#71=IFCAXIS2PLACEMENT3D(#72,$,$);
-#72=IFCCARTESIANPOINT((0.,0.,3.));
-#73=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#69));
-#74=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
-#75=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
+#169=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#170,$,$,.ELEMENT.,3.);
+#170=IFCLOCALPLACEMENT(#17,#171);
+#171=IFCAXIS2PLACEMENT3D(#172,$,$);
+#172=IFCCARTESIANPOINT((0.,0.,3.));
+#173=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#169));
+#174=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
+#175=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
 ENDSEC;
 END-ISO-10303-21;
 ```
@@ -306,7 +330,7 @@ The colour is a surface style assigned to the geometry.
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:30', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -333,31 +357,53 @@ DATA;
 #21=IFCLOCALPLACEMENT(#17,#22);
 #22=IFCAXIS2PLACEMENT3D(#23,$,$);
 #23=IFCCARTESIANPOINT((0.,0.,0.));
-#24=IFCBUILDINGELEMENTPROXY('255RADWpPT$g1gbFu_KFGZ',$,'Hopper Object',$,$,#25,#71,$,$);
+#24=IFCBUILDINGELEMENTPROXY('1xkFwVY$LKRQaBUtMuDSzc',$,'Hopper Object',$,$,#25,#171,$,$);
 #25=IFCLOCALPLACEMENT(#21,#26);
 #26=IFCAXIS2PLACEMENT3D(#27,$,$);
 #27=IFCCARTESIANPOINT((0.,0.,0.));
-#28=IFCCARTESIANPOINTLIST3D(((1.,1.,1.),(1.,1.,0.),[...],(-1.,-1.,-1.)),$);
-#29=IFCPOLYGONALFACESET(#28,.T.,(#30,#31,[...],#65),$);
-#30=IFCINDEXEDPOLYGONALFACE((2,3,10));
+#28=IFCVERTEXPOINT(#29);
+#29=IFCCARTESIANPOINT((1.,1.,-1.));
 [...]
-#65=IFCINDEXEDPOLYGONALFACE((6,4,11));
+#44=IFCEDGECURVE(#28,#30,#45,.T.);
+#45=IFCPOLYLINE((#46,#47));
+#46=IFCCARTESIANPOINT((1.,1.,-1.));
+#47=IFCCARTESIANPOINT((-1.,1.,-1.));
+[...]
+#92=IFCADVANCEDFACE((#103),#97,.T.);
+#93=IFCAXIS2PLACEMENT3D(#94,#95,#96);
+#94=IFCCARTESIANPOINT((0.,1.,0.));
+#95=IFCDIRECTION((0.,1.,-0.));
+#96=IFCDIRECTION((-1.,0.,0.));
+#97=IFCPLANE(#93);
+#98=IFCEDGELOOP((#99,#100,#101,#102));
+#99=IFCORIENTEDEDGE(*,*,#44,.T.);
+#100=IFCORIENTEDEDGE(*,*,#48,.T.);
+#101=IFCORIENTEDEDGE(*,*,#52,.F.);
+#102=IFCORIENTEDEDGE(*,*,#56,.F.);
+#103=IFCFACEOUTERBOUND(#98,.T.);
+[...]
+#160=IFCADVANCEDBREP(#161);
+#161=IFCCLOSEDSHELL((#92,#104,#116,#128,#140,#150));
 // highlight-start
-#66=IFCSTYLEDITEM(#29,(#69),$);
-#67=IFCSURFACESTYLESHADING(#68,$);
-#68=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
-#69=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#67));
+#162=IFCSTYLEDITEM(#160,(#165),$);
+#163=IFCSURFACESTYLESHADING(#164,$);
+#164=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
+#165=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#163));
 // highlight-end
-#70=IFCSHAPEREPRESENTATION(#10,'Body','Tessellation',(#29));
-#71=IFCPRODUCTDEFINITIONSHAPE($,$,(#70));
-#72=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
-#73=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#74,$,$,.ELEMENT.,3.);
-#74=IFCLOCALPLACEMENT(#17,#75);
-#75=IFCAXIS2PLACEMENT3D(#76,$,$);
-#76=IFCCARTESIANPOINT((0.,0.,3.));
-#77=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#73));
-#78=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
-#79=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
+#166=IFCSHAPEREPRESENTATION(#10,'Body','AdvancedBrep',(#160));
+#167=IFCBOUNDINGBOX(#168,2.,2.,2.);
+#168=IFCCARTESIANPOINT((-1.,-1.,-1.));
+#169=IFCSHAPEREPRESENTATION(#170,'Box','BoundingBox',(#167));
+#170=IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Box','Model',*,*,*,*,#7,$,.MODEL_VIEW.,$);
+#171=IFCPRODUCTDEFINITIONSHAPE($,$,(#166,#169));
+#172=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
+#173=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#174,$,$,.ELEMENT.,3.);
+#174=IFCLOCALPLACEMENT(#17,#175);
+#175=IFCAXIS2PLACEMENT3D(#176,$,$);
+#176=IFCCARTESIANPOINT((0.,0.,3.));
+#177=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#173));
+#178=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
+#179=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
 ENDSEC;
 END-ISO-10303-21;
 ```
@@ -372,7 +418,7 @@ A property set (Pset) is a named list of properties: name and value pairs. Give 
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:24', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:30', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -399,35 +445,57 @@ DATA;
 #21=IFCLOCALPLACEMENT(#17,#22);
 #22=IFCAXIS2PLACEMENT3D(#23,$,$);
 #23=IFCCARTESIANPOINT((0.,0.,0.));
-#24=IFCBUILDINGELEMENTPROXY('255RADWpPT$g1gbFu_KFGZ',$,'Hopper Object',$,$,#25,#71,$,$);
+#24=IFCBUILDINGELEMENTPROXY('1xkFwVY$LKRQaBUtMuDSzc',$,'Hopper Object',$,$,#25,#171,$,$);
 #25=IFCLOCALPLACEMENT(#21,#26);
 #26=IFCAXIS2PLACEMENT3D(#27,$,$);
 #27=IFCCARTESIANPOINT((0.,0.,0.));
-#28=IFCCARTESIANPOINTLIST3D(((1.,1.,1.),(1.,1.,0.),[...],(-1.,-1.,-1.)),$);
-#29=IFCPOLYGONALFACESET(#28,.T.,(#30,#31,[...],#65),$);
-#30=IFCINDEXEDPOLYGONALFACE((2,3,10));
+#28=IFCVERTEXPOINT(#29);
+#29=IFCCARTESIANPOINT((1.,1.,-1.));
 [...]
-#65=IFCINDEXEDPOLYGONALFACE((6,4,11));
-#66=IFCSTYLEDITEM(#29,(#69),$);
-#67=IFCSURFACESTYLESHADING(#68,$);
-#68=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
-#69=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#67));
-#70=IFCSHAPEREPRESENTATION(#10,'Body','Tessellation',(#29));
-#71=IFCPRODUCTDEFINITIONSHAPE($,$,(#70));
+#44=IFCEDGECURVE(#28,#30,#45,.T.);
+#45=IFCPOLYLINE((#46,#47));
+#46=IFCCARTESIANPOINT((1.,1.,-1.));
+#47=IFCCARTESIANPOINT((-1.,1.,-1.));
+[...]
+#92=IFCADVANCEDFACE((#103),#97,.T.);
+#93=IFCAXIS2PLACEMENT3D(#94,#95,#96);
+#94=IFCCARTESIANPOINT((0.,1.,0.));
+#95=IFCDIRECTION((0.,1.,-0.));
+#96=IFCDIRECTION((-1.,0.,0.));
+#97=IFCPLANE(#93);
+#98=IFCEDGELOOP((#99,#100,#101,#102));
+#99=IFCORIENTEDEDGE(*,*,#44,.T.);
+#100=IFCORIENTEDEDGE(*,*,#48,.T.);
+#101=IFCORIENTEDEDGE(*,*,#52,.F.);
+#102=IFCORIENTEDEDGE(*,*,#56,.F.);
+#103=IFCFACEOUTERBOUND(#98,.T.);
+[...]
+#160=IFCADVANCEDBREP(#161);
+#161=IFCCLOSEDSHELL((#92,#104,#116,#128,#140,#150));
+#162=IFCSTYLEDITEM(#160,(#165),$);
+#163=IFCSURFACESTYLESHADING(#164,$);
+#164=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
+#165=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#163));
+#166=IFCSHAPEREPRESENTATION(#10,'Body','AdvancedBrep',(#160));
+#167=IFCBOUNDINGBOX(#168,2.,2.,2.);
+#168=IFCCARTESIANPOINT((-1.,-1.,-1.));
+#169=IFCSHAPEREPRESENTATION(#170,'Box','BoundingBox',(#167));
+#170=IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Box','Model',*,*,*,*,#7,$,.MODEL_VIEW.,$);
+#171=IFCPRODUCTDEFINITIONSHAPE($,$,(#166,#169));
 // highlight-start
-#72=IFCPROPERTYSET('0nOTTILMTNvgrodYlSzw0Q',$,'Hopper Pset',$,(#73,#74));
-#73=IFCPROPERTYSINGLEVALUE('Prop 1',$,IFCLABEL('Hello'),$);
-#74=IFCPROPERTYSINGLEVALUE('Prop 2',$,IFCLABEL('Hopper'),$);
-#75=IFCRELDEFINESBYPROPERTIES('00bcaDAHHHiOAxVvrIM14g',$,$,$,(#24),#72);
+#172=IFCPROPERTYSET('30yGdy8U9U$Q8xc9uyYjjM',$,'Hopper Pset',$,(#173,#174));
+#173=IFCPROPERTYSINGLEVALUE('Prop 1',$,IFCLABEL('Hello'),$);
+#174=IFCPROPERTYSINGLEVALUE('Prop 2',$,IFCLABEL('Hopper'),$);
+#175=IFCRELDEFINESBYPROPERTIES('06GqvoF$jNPOmcgMLSwuhM',$,$,$,(#24),#172);
 // highlight-end
-#76=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
-#77=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#78,$,$,.ELEMENT.,3.);
-#78=IFCLOCALPLACEMENT(#17,#79);
-#79=IFCAXIS2PLACEMENT3D(#80,$,$);
-#80=IFCCARTESIANPOINT((0.,0.,3.));
-#81=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#77));
-#82=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
-#83=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
+#176=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
+#177=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#178,$,$,.ELEMENT.,3.);
+#178=IFCLOCALPLACEMENT(#17,#179);
+#179=IFCAXIS2PLACEMENT3D(#180,$,$);
+#180=IFCCARTESIANPOINT((0.,0.,3.));
+#181=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#177));
+#182=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
+#183=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
 ENDSEC;
 END-ISO-10303-21;
 ```
@@ -446,7 +514,7 @@ Lengths, areas and volumes are given in document units and written in the file u
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION ((''), '2;1');
-FILE_NAME ('Getting started.ifc', '2026-12-07T13:37:23', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
+FILE_NAME ('Getting started.ifc', '2026-12-23T10:59:30', (''), (''), 'xbim Toolkit v6.1.605.0', 'IfcHopper', '');
 FILE_SCHEMA (('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
@@ -473,38 +541,60 @@ DATA;
 #21=IFCLOCALPLACEMENT(#17,#22);
 #22=IFCAXIS2PLACEMENT3D(#23,$,$);
 #23=IFCCARTESIANPOINT((0.,0.,0.));
-#24=IFCBUILDINGELEMENTPROXY('255RADWpPT$g1gbFu_KFGZ',$,'Hopper Object',$,$,#25,#71,$,$);
+#24=IFCBUILDINGELEMENTPROXY('1xkFwVY$LKRQaBUtMuDSzc',$,'Hopper Object',$,$,#25,#171,$,$);
 #25=IFCLOCALPLACEMENT(#21,#26);
 #26=IFCAXIS2PLACEMENT3D(#27,$,$);
 #27=IFCCARTESIANPOINT((0.,0.,0.));
-#28=IFCCARTESIANPOINTLIST3D(((1.,1.,1.),(1.,1.,0.),[...],(-1.,-1.,-1.)),$);
-#29=IFCPOLYGONALFACESET(#28,.T.,(#30,#31,[...],#65),$);
-#30=IFCINDEXEDPOLYGONALFACE((2,3,10));
+#28=IFCVERTEXPOINT(#29);
+#29=IFCCARTESIANPOINT((1.,1.,-1.));
 [...]
-#65=IFCINDEXEDPOLYGONALFACE((6,4,11));
-#66=IFCSTYLEDITEM(#29,(#69),$);
-#67=IFCSURFACESTYLESHADING(#68,$);
-#68=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
-#69=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#67));
-#70=IFCSHAPEREPRESENTATION(#10,'Body','Tessellation',(#29));
-#71=IFCPRODUCTDEFINITIONSHAPE($,$,(#70));
-#72=IFCPROPERTYSET('0nOTTILMTNvgrodYlSzw0Q',$,'Hopper Pset',$,(#73,#74));
-#73=IFCPROPERTYSINGLEVALUE('Prop 1',$,IFCLABEL('Hello'),$);
-#74=IFCPROPERTYSINGLEVALUE('Prop 2',$,IFCLABEL('Hopper'),$);
-#75=IFCRELDEFINESBYPROPERTIES('00bcaDAHHHiOAxVvrIM14g',$,$,$,(#24),#72);
+#44=IFCEDGECURVE(#28,#30,#45,.T.);
+#45=IFCPOLYLINE((#46,#47));
+#46=IFCCARTESIANPOINT((1.,1.,-1.));
+#47=IFCCARTESIANPOINT((-1.,1.,-1.));
+[...]
+#92=IFCADVANCEDFACE((#103),#97,.T.);
+#93=IFCAXIS2PLACEMENT3D(#94,#95,#96);
+#94=IFCCARTESIANPOINT((0.,1.,0.));
+#95=IFCDIRECTION((0.,1.,-0.));
+#96=IFCDIRECTION((-1.,0.,0.));
+#97=IFCPLANE(#93);
+#98=IFCEDGELOOP((#99,#100,#101,#102));
+#99=IFCORIENTEDEDGE(*,*,#44,.T.);
+#100=IFCORIENTEDEDGE(*,*,#48,.T.);
+#101=IFCORIENTEDEDGE(*,*,#52,.F.);
+#102=IFCORIENTEDEDGE(*,*,#56,.F.);
+#103=IFCFACEOUTERBOUND(#98,.T.);
+[...]
+#160=IFCADVANCEDBREP(#161);
+#161=IFCCLOSEDSHELL((#92,#104,#116,#128,#140,#150));
+#162=IFCSTYLEDITEM(#160,(#165),$);
+#163=IFCSURFACESTYLESHADING(#164,$);
+#164=IFCCOLOURRGB($,0.49019607843137253,0.788235294117647,0.18823529411764706);
+#165=IFCSURFACESTYLE('RGB(125, 201, 48)',.BOTH.,(#163));
+#166=IFCSHAPEREPRESENTATION(#10,'Body','AdvancedBrep',(#160));
+#167=IFCBOUNDINGBOX(#168,2.,2.,2.);
+#168=IFCCARTESIANPOINT((-1.,-1.,-1.));
+#169=IFCSHAPEREPRESENTATION(#170,'Box','BoundingBox',(#167));
+#170=IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Box','Model',*,*,*,*,#7,$,.MODEL_VIEW.,$);
+#171=IFCPRODUCTDEFINITIONSHAPE($,$,(#166,#169));
+#172=IFCPROPERTYSET('30yGdy8U9U$Q8xc9uyYjjM',$,'Hopper Pset',$,(#173,#174));
+#173=IFCPROPERTYSINGLEVALUE('Prop 1',$,IFCLABEL('Hello'),$);
+#174=IFCPROPERTYSINGLEVALUE('Prop 2',$,IFCLABEL('Hopper'),$);
+#175=IFCRELDEFINESBYPROPERTIES('06GqvoF$jNPOmcgMLSwuhM',$,$,$,(#24),#172);
 // highlight-start
-#76=IFCELEMENTQUANTITY('1KP9a$pv1HJAVFUJv_XhFh',$,'Hopper Qto',$,$,(#77));
-#77=IFCQUANTITYAREA('Surface',$,$,24.,$);
-#78=IFCRELDEFINESBYPROPERTIES('3SDzSmRLbUbfBMsIhNoHz8',$,$,$,(#24),#76);
+#176=IFCELEMENTQUANTITY('2yY6y87SXVXf1Cfm42VhM4',$,'Hopper Qto',$,$,(#177));
+#177=IFCQUANTITYAREA('Surface',$,$,24.,$);
+#178=IFCRELDEFINESBYPROPERTIES('3LLAuEtVDL2P6FvGrHiulk',$,$,$,(#24),#176);
 // highlight-end
-#79=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
-#80=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#81,$,$,.ELEMENT.,3.);
-#81=IFCLOCALPLACEMENT(#17,#82);
-#82=IFCAXIS2PLACEMENT3D(#83,$,$);
-#83=IFCCARTESIANPOINT((0.,0.,3.));
-#84=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#80));
-#85=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
-#86=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
+#179=IFCRELCONTAINEDINSPATIALSTRUCTURE('3GdkXYTvDU7BJ6pFFfieqA',$,$,$,(#24),#20);
+#180=IFCBUILDINGSTOREY('1U2qSELcjV09gM8XzBUklx',$,'Hopper Storey 2',$,$,#181,$,$,.ELEMENT.,3.);
+#181=IFCLOCALPLACEMENT(#17,#182);
+#182=IFCAXIS2PLACEMENT3D(#183,$,$);
+#183=IFCCARTESIANPOINT((0.,0.,3.));
+#184=IFCRELAGGREGATES('2VIqU8HCPT9AOmPTwZbAAE',$,$,$,#16,(#20,#180));
+#185=IFCRELAGGREGATES('33llqy1MfNqeXvOaX8ifl0',$,$,$,#12,(#16));
+#186=IFCRELAGGREGATES('1SfrLntfHI8ASl1cvQ0QFD',$,$,$,#1,(#12));
 ENDSEC;
 END-ISO-10303-21;
 ```

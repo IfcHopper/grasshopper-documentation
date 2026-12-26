@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 title: Write IFC
 sidebar_label: Write IFC
 ---
@@ -20,6 +20,7 @@ Writes an IfcHopper model to an IFC file. The path is output even when Write is 
 | **Directory** (D) | Text | item | Output directory. Defaults to the IfcHopper folder in the user folder. A relative path is taken from the folder of the saved definition. |
 | **Write** (W) | Boolean | item | Writes on every solve while true. Use a Button for one-shot writes. Default: `False`. |
 | **Schema** (S) | Text | item | IFC schema to write: IFC2X3, IFC4, IFC4X3_ADD2. Empty: IFC4X3_ADD2 for new models, the schema of the source file for models read from a file. What the schema does not support is downgraded or left out, with a warning. |
+| **Meshes Only** (MO) | Boolean | item | Writes every body item faceted, as meshes, for viewers that draw nothing else; the box, axis and footprint are written as usual. Written back into the source file, it applies to the bodies written anew: unchanged bodies keep their entities. Default: `False`. |
 
 ## Outputs
 

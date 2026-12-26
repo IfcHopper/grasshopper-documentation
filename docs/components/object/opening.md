@@ -18,7 +18,7 @@ Creates an opening or recess (IfcOpeningElement). Connect it to the Openings inp
 | **Name** (N) | Text | item | Opening name. Default: `Hopper Opening`. |
 | **Description** (D) | Text | item | Opening description. |
 | **Type** (T) | Text | item | OPENING (through the element) or RECESS (part of its thickness). Empty: not defined. |
-| **Geometry** (G) \* | Geometry | list | Volume subtracted from the element, in world coordinates. Meshes are kept; Breps, extrusions, surfaces and SubDs are faceted. |
+| **Geometry** (G) \* | Geometry | list | Volume subtracted from the element, in world coordinates. IfcHopper solids are kept as solids, meshes as meshes; Breps, extrusions, surfaces and SubDs are faceted. |
 | **Fills** (Fi) | IFC Element | list | Elements filling the opening, e.g. doors and windows (IfcRelFillsElement). |
 | **Property Sets** (PS) | IFC Property Set | list | Property and quantity sets (Pset and Qto components). Sets with the same name: the last one is kept. |
 | **Classifications** (Cl) | IFC Classification | list | Classification references (Classification component). References in the same system: the last one is kept. |
